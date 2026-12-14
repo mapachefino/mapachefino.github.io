@@ -4,6 +4,8 @@ on:
   workflow_run:
     workflows: ["Picks del Mapache", "Props del Mapache"]
     types: [completed]
+  schedule:
+    - cron: "0 2 * * 1"   # domingo 10:00 pm hora de Caracas: resumen semanal
   workflow_dispatch:
 
 permissions:
@@ -28,7 +30,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
-        run: python tg_post.py
+        run: python tg_post.py ${{ github.event_name == 'schedule' && 'weekly' || '' }}
 
       - name: Guardar lo publicado
         run: |
