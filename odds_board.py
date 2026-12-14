@@ -22,6 +22,7 @@ REGIONS = os.environ.get("REGIONS", "eu")
 MARKETS = os.environ.get("MARKETS", "h2h,spreads,totals")
 OUT = os.environ.get("OUT_DIR", "data/odds")
 MIN_EDGE = float(os.environ.get("MIN_EDGE", "0.03"))
+MAX_ODDS = float(os.environ.get("MAX_ODDS") or "3.0")  # Mapache Fino: sin batacazos en las señales
 MAX_EDGE = float(os.environ.get("MAX_EDGE", "0.20"))
 SETTLE_HOURS = float(os.environ.get("SETTLE_HOURS", "20"))
 STAMP = datetime.now(timezone.utc).isoformat()
@@ -129,7 +130,7 @@ def track(events):
                 if not r.get("result"):
                     r["close_p"] = round(fair[n], 5)
                     upd += 1
-            elif MIN_EDGE <= edge <= MAX_EDGE:
+            elif MIN_EDGE <= edge <= MAX_EDGE and best <= MAX_ODDS:
                 r = {"eid": ev["id"], "key": ev["key"], "home": ev["home"], "away": ev["away"], "league": ev["league"],
                      "selection": n, "book": bk, "odds": best, "fair_p": round(fair[n], 5), "edge": round(edge, 5),
                      "src": src, "commence": ev["commence"], "issued": STAMP, "close_p": round(fair[n], 5), "result": None}

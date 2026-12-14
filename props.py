@@ -1,8 +1,9 @@
 """Props del Mapache: señales diarias con props de jugadores de la NBA.
 
-Busca líneas de jugador (puntos por defecto) en las casas de EE. UU. de The Odds API,
-calcula la probabilidad justa como el consenso sin margen de todas las casas que dan la
-misma línea, y registra como señal la mejor cuota que pague al menos PROP_MIN_EDGE (1 % por defecto) por encima.
+Busca líneas de jugador (puntos y rebotes por defecto) en las casas de EE. UU. de The Odds API.
+Convierte la línea y la cuota sin margen de cada casa en una media estimada del jugador, toma la
+mediana de las demás casas como media justa y registra la línea/cuota que pague al menos
+PROP_MIN_EDGE (1 % por defecto) más de lo justo, solo con cuotas entre 1.65 y 2.40.
 Solo 1-2 señales al día. Al día siguiente liquida cada señal con el boxscore de ESPN.
 
 Uso:  python props.py          -> liquida pendientes y busca señales nuevas
@@ -16,16 +17,17 @@ import unicodedata
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from statistics import NormalDist
 
 API = "https://api.the-odds-api.com/v4"
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
 SPORT = "basketball_nba"
 KEY = os.environ.get("ODDS_API_KEY", "")
-MARKETS = os.environ.get("PROP_MARKETS", "player_points")
+MARKETS = os.environ.get("PROP_MARKETS") or "player_points,player_rebounds"
 REGIONS = os.environ.get("PROP_REGIONS", "us")
-MAX_EVENTS = int(os.environ.get("PROP_MAX_EVENTS", "6"))      # partidos revisados por día (1 crédito c/u por mercado)
+MAX_EVENTS = int(os.environ.get("PROP_MAX_EVENTS") or "4")      # partidos revisados por día (1 crédito c/u por mercado)
 MAX_PICKS = int(os.environ.get("PROP_MAX_PICKS", "2"))        # señales por día como máximo
-MIN_BOOKS = int(os.environ.get("PROP_MIN_BOOKS", "4"))        # casas mínimas con la misma línea
+MIN_BOOKS = int(os.environ.get("PROP_MIN_BOOKS", "4"))        # casas mínimas que cotizan al jugador
 # Umbral propio de los props (independiente del de partidos). Variable de repo PROP_MIN_EDGE para cambiarlo.
 MIN_EDGE = float(os.environ.get("PROP_MIN_EDGE") or "0.01")
 MAX_EDGE = float(os.environ.get("PROP_MAX_EDGE", "0.12"))     # más que esto suele ser una línea vieja o un error
@@ -80,38 +82,65 @@ def save(log):
 
 # ---------------------------------------------------------------- señales
 NEAR = []  # mejores bordes vistos aunque no lleguen al umbral (diagnóstico)
+ODDS_MIN = float(os.environ.get("PROP_ODDS_MIN", "1.65"))   # nada de batacazos: solo cuotas cercanas a pareja
+ODDS_MAX = float(os.environ.get("PROP_ODDS_MAX", "2.40"))
+# Dispersión típica de cada estadística en un partido: sd ≈ K * raíz(línea).
+SD_K = {"player_points": 1.3, "player_rebounds": 1.1, "player_assists": 1.1, "player_threes": 0.9}
+N01 = NormalDist()
 
 
 def find_value(event):
-    """Devuelve candidatos (edge, row) de un partido con sus props."""
-    lines = {}  # (market, player, point) -> {book: {"Over": p, "Under": p}}
+    """Candidatos (edge, row) de un partido.
+
+    Receta: las casas no siempre ponen la misma línea (23.5 en una, 25.5 en otra) y ahí está
+    casi todo el valor de los props. Para comparar líneas distintas, cada casa se convierte en
+    una estimación de la media del jugador (línea + sd * z de su probabilidad sin margen). La
+    media justa es la mediana de las OTRAS casas, y con ella se calcula la probabilidad de cada
+    línea/cuota que ofrece esta casa.
+    """
+    quotes = {}  # (market, player) -> {book: (point, over, under)}
     for bk in event.get("bookmakers", []):
         for mk in bk.get("markets", []):
+            sides = {}
             for o in mk.get("outcomes", []):
-                if o.get("name") not in ("Over", "Under") or o.get("point") is None:
+                if o.get("name") in ("Over", "Under") and o.get("point") is not None and o.get("description"):
+                    sides.setdefault((o["description"], float(o["point"])), {})[o["name"]] = float(o["price"])
+            for (player, point), v in sides.items():
+                if v.get("Over", 0) <= 1 or v.get("Under", 0) <= 1:
                     continue
-                k = (mk["key"], o.get("description", ""), float(o["point"]))
-                lines.setdefault(k, {}).setdefault(bk["title"], {})[o["name"]] = float(o["price"])
+                fair = (1 / v["Over"]) / (1 / v["Over"] + 1 / v["Under"])
+                cur = quotes.setdefault((mk["key"], player), {}).get(bk["title"])
+                # si la casa tiene líneas alternativas, se queda con la principal (la más pareja)
+                if cur is None or abs(fair - 0.5) < abs(cur[3] - 0.5):
+                    quotes[(mk["key"], player)][bk["title"]] = (point, v["Over"], v["Under"], fair)
     out = []
-    for (market, player, point), books in lines.items():
-        pairs = {b: v for b, v in books.items() if v.get("Over", 0) > 1 and v.get("Under", 0) > 1}
-        if len(pairs) < MIN_BOOKS or not player:
+    for (market, player), books in quotes.items():
+        if len(books) < MIN_BOOKS:
             continue
-        fair_over = sum((1 / v["Over"]) / (1 / v["Over"] + 1 / v["Under"]) for v in pairs.values()) / len(pairs)
-        for side, fair in (("Over", fair_over), ("Under", 1 - fair_over)):
-            book, best = max(((b, v[side]) for b, v in pairs.items()), key=lambda x: x[1])
-            edge = fair - 1 / best
-            NEAR.append((edge, f"{player} {side} {point:g} @ {best} ({book}, {len(pairs)} casas)"))
-            if MIN_EDGE <= edge <= MAX_EDGE:
+        pts = sorted(q[0] for q in books.values())
+        ref = pts[len(pts) // 2]
+        sd = SD_K.get(market, 1.2) * max(ref, 1.0) ** 0.5
+        mus = {b: q[0] + sd * N01.inv_cdf(min(max(q[3], 0.02), 0.98)) for b, q in books.items()}
+        for book, (point, over, under, _) in books.items():
+            if abs(point - ref) > 3:  # línea muy distinta: casi siempre una línea vieja
+                continue
+            others = sorted(m for b, m in mus.items() if b != book)
+            mu = others[len(others) // 2] if len(others) % 2 else (others[len(others) // 2 - 1] + others[len(others) // 2]) / 2
+            p_over = 1 - N01.cdf((point - mu) / sd)
+            for side, price, fair in (("Over", over, p_over), ("Under", under, 1 - p_over)):
+                edge = fair - 1 / price
+                NEAR.append((edge, f"{player} {side} {point:g} @ {price} ({book}; media justa {mu:.1f}, {len(books)} casas)"))
+                if not (ODDS_MIN <= price <= ODDS_MAX and MIN_EDGE <= edge <= MAX_EDGE):
+                    continue
                 word = "Más" if side == "Over" else "Menos"
                 out.append((edge, {
                     "eid": f"{event['id']}|{market}|{norm(player)}|{point}|{side}",
                     "key": SPORT, "league": "NBA", "home": event["home_team"], "away": event["away_team"],
                     "market": market, "player": player, "line": point, "side": side,
                     "selection": f"{player}: {word} de {point:g} {LABEL.get(market, market)}",
-                    "book": book, "odds": round(best, 3), "fair_p": round(fair, 5), "edge": round(edge, 5),
-                    "books": len(pairs), "commence": event["commence_time"], "issued": iso(NOW),
-                    "result": None, "actual": None}))
+                    "book": book, "odds": round(price, 3), "fair_p": round(fair, 5), "edge": round(edge, 5),
+                    "books": len(books), "fair_mean": round(mu, 1), "commence": event["commence_time"],
+                    "issued": iso(NOW), "result": None, "actual": None}))
     return out
 
 
@@ -126,7 +155,7 @@ def scan(log):
     events = sorted(events, key=lambda e: e["commence_time"])[:MAX_EVENTS]
     print(f"Partidos a revisar: {len(events)}")
     seen = {r["eid"] for r in log["rows"]}
-    used_players = {(r["home"], norm(r["player"])) for r in log["rows"]}
+    used_players = {(r["eid"].split("|")[0], norm(r["player"])) for r in log["rows"]}  # 1 por jugador y partido
     cands = []
     for ev in events:
         try:
@@ -146,10 +175,10 @@ def scan(log):
     for edge, row in cands:
         if added >= room:
             break
-        if row["eid"] in seen or (row["home"], norm(row["player"])) in used_players:
+        if row["eid"] in seen or (row["eid"].split("|")[0], norm(row["player"])) in used_players:
             continue
         log["rows"].append(row)
-        used_players.add((row["home"], norm(row["player"])))
+        used_players.add((row["eid"].split("|")[0], norm(row["player"])))
         added += 1
         print(f"SEÑAL: {row['selection']} @ {row['odds']} ({row['book']}), valor +{edge*100:.1f}")
     print(f"Señales nuevas: {added}. Créditos restantes: {LEFT['remaining']}")

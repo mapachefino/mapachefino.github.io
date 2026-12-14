@@ -39,13 +39,15 @@ Nada se borra.
 
 ## Props de jugadores (NBA)
 
-`.github/workflows/props.yml` ejecuta `props.py` una vez al día, a la 1:10 pm hora de Caracas. Busca líneas de jugador (puntos, por defecto) en las casas de EE. UU. y calcula la probabilidad justa como el consenso sin margen de todas las casas que dan la misma línea (mínimo 4). Registra como máximo 2 señales al día con valor entre 1 y 12 puntos (umbral propio: variable `PROP_MIN_EDGE`, por defecto 0.01; los partidos usan `MIN_EDGE`).
+`.github/workflows/props.yml` ejecuta `props.py` una vez al día, a las 5:50 pm hora de Caracas, cerca del inicio de los partidos, cuando ya salieron las noticias de lesiones y alineaciones. Busca puntos y rebotes en las casas de EE. UU.
 
-A las 8:20 am liquida las del día anterior con el boxscore de ESPN, sin gastar créditos. Si el jugador no juega, la señal queda nula.
+La receta: las casas no siempre ponen la misma línea (23.5 en una, 25.5 en otra), y ahí está casi todo el valor de los props. Cada casa se convierte en una estimación de la media del jugador a partir de su línea y su probabilidad sin margen. La media justa es la mediana de las otras casas, y con ella se calcula cuánto vale cada línea y cuota.
 
-- Costo: 1 crédito por partido y mercado. Con 6 partidos y solo puntos son unos 6 al día.
-- Variables opcionales: `PROP_MARKETS` (p. ej. `player_points,player_rebounds`, que cuesta el doble), `PROP_MAX_EVENTS` y `PROP_MAX_PICKS`.
-- Datos: `data/odds/props_log.json`. La web los muestra junto a los picks.
+- Señal: valor de al menos 1 % (`PROP_MIN_EDGE`), cuota entre 1.65 y 2.40 (nada de batacazos) y como máximo 2 al día.
+- Liquidación: a las 8:20 am con el boxscore de ESPN, sin gastar créditos. Si el jugador no juega, la señal queda nula.
+- Costo: 1 crédito por partido y mercado. Con 4 partidos × 2 mercados son unos 8 al día.
+- Variables opcionales: `PROP_MARKETS`, `PROP_MAX_EVENTS`, `PROP_MAX_PICKS`, `PROP_MIN_EDGE`.
+- En partidos (`odds_board.py`) las señales tienen cuota máxima 3.0 (`MAX_ODDS`).
 
 ## Béisbol caribeño (LVBP, LIDOM) y picks manuales
 
