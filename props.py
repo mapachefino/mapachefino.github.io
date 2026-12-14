@@ -7,6 +7,7 @@ PROP_MIN_EDGE (1 % por defecto) más de lo justo, solo con cuotas entre 1.65 y 2
 Solo 1-2 señales al día. Al día siguiente liquida cada señal con el boxscore de ESPN.
 
 Uso:  python props.py          -> liquida pendientes y busca señales nuevas
+      python props.py early    -> solo partidos que empiezan antes de las 7 pm de Caracas (si no hay, no gasta)
       python props.py settle   -> solo liquida (no gasta créditos)
 """
 import json
@@ -290,14 +291,24 @@ def hot_list(events_data):
     return {"date": (NOW - timedelta(hours=5)).strftime("%Y-%m-%d"), "generated": iso(NOW), "hot": hot, "cold": cold}
 
 
-def scan(log):
+def scan(log, early=False):
     today = [r for r in log["rows"] if r.get("issued") and datetime.fromisoformat(r["issued"].replace("Z", "+00:00")) > NOW - timedelta(hours=20)]
     room = MAX_PICKS - len(today)
     if room <= 0:
         print("Ya hay señales de hoy; no se busca más.")
         return
+    if early:  # revisión del mediodía: solo partidos que empiezan antes de las 7 pm de Caracas (23:00 UTC)
+        until = NOW.replace(hour=23, minute=0, second=0, microsecond=0)
+        if until <= NOW + timedelta(minutes=30):
+            print("Ya no hay partidos tempranos por revisar.")
+            return
+    else:
+        until = NOW + timedelta(hours=30)
     events = get(f"{API}/sports/{SPORT}/events", {"apiKey": KEY, "commenceTimeFrom": iso(NOW + timedelta(minutes=30)),
-                                                   "commenceTimeTo": iso(NOW + timedelta(hours=30))})
+                                                   "commenceTimeTo": iso(until)})  # /events no gasta créditos
+    if early and not events:
+        print("Hoy no hay partidos antes de las 7 pm (Caracas): no se gasta nada.")
+        return
     events = sorted(events, key=lambda e: e["commence_time"])[:MAX_EVENTS]
     print(f"Partidos a revisar: {len(events)}")
     seen = {r["eid"] for r in log["rows"]}
@@ -417,10 +428,11 @@ def settle(log):
 def main():
     log = load()
     settle(log)
-    if (sys.argv[1:] or ["all"])[0] != "settle":
+    mode = (sys.argv[1:] or ["all"])[0]
+    if mode != "settle":
         if not KEY:
             sys.exit("Falta ODDS_API_KEY")
-        scan(log)
+        scan(log, early=(mode == "early"))
     save(log)
 
 

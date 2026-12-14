@@ -39,7 +39,7 @@ Nada se borra.
 
 ## Props de jugadores (NBA)
 
-`.github/workflows/props.yml` ejecuta `props.py` una vez al día, a las 5:50 pm hora de Caracas, cerca del inicio de los partidos, cuando ya salieron las noticias de lesiones y alineaciones. Busca puntos y rebotes en las casas de EE. UU.
+`.github/workflows/props.yml` ejecuta `props.py` a las 6:40 pm hora de Caracas, cerca del inicio de los partidos (desde las 8 pm), cuando ya salieron las noticias de lesiones y alineaciones. A las 12:40 pm corre una revisión temprana que solo actúa si ese día hay partidos antes de las 7 pm (fines de semana, feriados, Navidad); si no hay, no gasta créditos. Busca puntos y rebotes en las casas de EE. UU.
 
 La receta: las casas no siempre ponen la misma línea (23.5 en una, 25.5 en otra), y ahí está casi todo el valor de los props. Cada casa se convierte en una estimación de la media del jugador a partir de su línea y su probabilidad sin margen. La media justa es la mediana de las otras casas, y con ella se calcula cuánto vale cada línea y cuota.
 
