@@ -1,0 +1,41 @@
+name: Telegram del Mapache
+
+on:
+  workflow_run:
+    workflows: ["Picks del Mapache", "Props del Mapache"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mapache-picks
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Publicar en el canal
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+        run: python tg_post.py
+
+      - name: Guardar lo publicado
+        run: |
+          git config user.name "mapache-bot"
+          git config user.email "mapache-bot@users.noreply.github.com"
+          git add data/odds/tg_state.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Telegram: publicado"
+          git pull --rebase
+          git push
