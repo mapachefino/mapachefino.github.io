@@ -37,6 +37,16 @@ Nada se borra.
 - Cada ejecución gasta 1 crédito por liga (solo mercado h2h). Con 3 ligas y 2 ejecuciones al día son unos 180 al mes, más 2 por liga en cada liquidación.
 - Odds Lens usa la misma clave, así que **la suma de los dos repositorios no debe pasar de 500**. Si te quedas corto, baja ligas en `SPORT_KEYS`.
 
+## Props de jugadores (NBA)
+
+`.github/workflows/props.yml` ejecuta `props.py` una vez al día, a la 1:10 pm hora de Caracas. Busca líneas de jugador (puntos, por defecto) en las casas de EE. UU. y calcula la probabilidad justa como el consenso sin margen de todas las casas que dan la misma línea (mínimo 4). Registra como máximo 2 señales al día con valor entre 3 y 12 puntos.
+
+A las 8:20 am liquida las del día anterior con el boxscore de ESPN, sin gastar créditos. Si el jugador no juega, la señal queda nula.
+
+- Costo: 1 crédito por partido y mercado. Con 6 partidos y solo puntos son unos 6 al día.
+- Variables opcionales: `PROP_MARKETS` (p. ej. `player_points,player_rebounds`, que cuesta el doble), `PROP_MAX_EVENTS` y `PROP_MAX_PICKS`.
+- Datos: `data/odds/props_log.json`. La web los muestra junto a los picks.
+
 ## Béisbol caribeño (LVBP, LIDOM) y picks manuales
 
 The Odds API no cubre las ligas de invierno del Caribe. Esos picks se añaden a mano en `data/picks_manual.json`, **antes del juego**:

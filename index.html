@@ -389,7 +389,7 @@ const $ = id => document.getElementById(id);
 
 const ICON = k => (k||"").startsWith("basketball")?"🏀":(k||"").startsWith("soccer")?"⚽":(k||"").startsWith("baseball")?"⚾":"🎯";
 const esSel = s => s==="Draw"?"Empate":s;
-const pct = x => (x*100).toFixed(0)+" %";
+const pct = x => (x*100).toFixed(0)+"\u00a0%";
 function us(d){ if(!(d>1)) return "–"; return d>=2 ? "+"+Math.round((d-1)*100) : "-"+Math.round(100/(d-1)); }
 const fmtOdds = d => S.fmt==="us" ? us(d) : Number(d).toFixed(2);
 const when = (iso, o) => new Intl.DateTimeFormat("es", Object.assign({timeZone:S.tz}, o)).format(new Date(iso));
@@ -410,13 +410,19 @@ function wireSign(el){
 function page(r, hot, interactive=true){
   const e = edgeOf(r), fair = r.fair_p, impl = 1/r.odds, lvl = e>=0.08?5:e>=0.05?4:e>=0.03?3:e>=0.02?2:1;
   const other = r.selection===r.home ? r.away : r.home;
-  const why = r.note ? esc(r.note) : fair ?
-    `El mercado le da a ${esc(esSel(r.selection))} un <b>${pct(fair)}</b>, pero la cuota paga como si fuera <b>${pct(impl)}</b>. Ahí está el valor.` : "";
+  const PL = {player_points:"puntos",player_rebounds:"rebotes",player_assists:"asistencias",player_threes:"triples"};
+  const isProp = !!r.market;
+  const propTxt = isProp ? `${r.side==="Over"?"Más":"Menos"} de ${r.line} ${PL[r.market]||""}` : "";
+  const pickTxt = isProp ? r.player : esSel(r.selection);
+  const subTxt = isProp ? propTxt : (r.selection==="Draw" ? "Empate al final del partido" : "gana vs "+esc(other));
+  const why = r.note ? esc(r.note) : !fair ? "" : isProp ?
+    `El consenso de ${r.books||"varias"} casas le da un <b>${pct(fair)}</b> a que ${esc(r.player)} haga ${propTxt.toLowerCase()}, pero la cuota paga como si fuera <b>${pct(impl)}</b>.` :
+    `El mercado le da a ${esc(esSel(r.selection))} un <b>${pct(fair)}</b>, pero la cuota paga como si fuera <b>${pct(impl)}</b>. Ahí está el valor.`;
   const front = `<div class="face front">
-      <div class="p-top"><span class="p-tag${hot?" hot":""}">${hot?"🦝 Pick del Mapache":ICON(r.key)+" "+esc(r.league)}</span><span>${when(r.commence,{weekday:"short",hour:"numeric",minute:"2-digit"})}</span></div>
+      <div class="p-top"><span class="p-tag${hot?" hot":""}">${hot?(isProp?"🦝 Prop del Mapache":"🦝 Pick del Mapache"):ICON(r.key)+" "+esc(r.league)}</span><span>${when(r.commence,{weekday:"short",hour:"numeric",minute:"2-digit"})}</span></div>
       <div class="p-match">${ICON(r.key)} ${esc(r.away)} @ ${esc(r.home)}</div>
-      <span class="hand p-pick">${esc(esSel(r.selection))}</span>
-      <span class="p-sub">${r.selection==="Draw"?"Empate al final del partido":"gana vs "+esc(other)}</span>
+      <span class="hand p-pick">${esc(pickTxt)}</span>
+      <span class="p-sub">${subTxt}</span>
       <span class="p-odds">${fmtOdds(r.odds)}</span>
       <div class="p-foot"><span class="tally" title="Nivel de valor">${[1,2,3,4,5].map(i=>`<i class="${i<=lvl?"on":""}"></i>`).join("")}</span>${interactive?'<span class="hint">Toca para ver por qué</span>':""}</div>
     </div>`;
@@ -427,7 +433,7 @@ function page(r, hot, interactive=true){
       <div class="p-meta">${e>0?`<span>Valor: +${(e*100).toFixed(1)} puntos</span>`:""}${r.book?`<span>Cuota de referencia: ${esc(r.book)}</span>`:""}<span>Anotado: ${r.issued?when(r.issued,{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"antes del juego"}</span></div>
       <div class="p-foot"><span></span><span class="hint">Toca para volver</span></div>
     </div>`;
-  return `<button class="page" type="button" aria-pressed="false" aria-label="${esc(esSel(r.selection))}, cuota ${fmtOdds(r.odds)}. Ver por qué"><div class="in">${front}${back}</div></button>`;
+  return `<button class="page" type="button" aria-pressed="false" aria-label="${esc(isProp?r.selection:esSel(r.selection))}, cuota ${fmtOdds(r.odds)}. Ver por qué"><div class="in">${front}${back}</div></button>`;
 }
 
 function upcoming(){
@@ -562,9 +568,9 @@ async function init(){
   ["cOdds","cStake"].forEach(id => $(id).addEventListener("input", calc)); calc();
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(renderHistory, 150); });
 
-  const [log, manual, board] = await Promise.all([getJSON("odds/signals_log.json"), getJSON("picks_manual.json"), getJSON("odds/board.json")]);
+  const [log, manual, board, props] = await Promise.all([getJSON("odds/signals_log.json"), getJSON("picks_manual.json"), getJSON("odds/board.json"), getJSON("odds/props_log.json")]);
   S.board = board;
-  S.rows = [...((log && log.rows) || []), ...((manual && manual.rows) || [])].filter(r => r && r.odds > 1 && r.commence);
+  S.rows = [...((log && log.rows) || []), ...((props && props.rows) || []), ...((manual && manual.rows) || [])].filter(r => r && r.odds > 1 && r.commence);
   const leagues = [...new Set(S.rows.map(r => r.league).filter(Boolean))].sort();
   $("lg").insertAdjacentHTML("beforeend", leagues.map(l => `<option>${esc(l)}</option>`).join(""));
   renderAll();
