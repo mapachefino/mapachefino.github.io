@@ -56,6 +56,7 @@ La receta: las casas no siempre ponen la misma línea (23.5 en una, 25.5 en otra
 `.github/workflows/telegram.yml` se ejecuta cuando terminan los flujos de picks o de props. Con `tg_post.py` publica cada señal nueva en el canal, solo si el partido todavía no empezó, y al liquidarse responde al mensaje con ✅ / ❌ / ↩️. Lo ya publicado queda en `data/odds/tg_state.json`.
 
 - Secreto `TELEGRAM_BOT_TOKEN`: el token que da @BotFather. El bot tiene que ser administrador del canal, con permiso para publicar.
+- Resumen semanal: cada domingo a las 10 pm (Caracas) publica ganados, perdidos, unidades y ROI de la semana, más el acumulado (`python tg_post.py weekly`).
 - Variable opcional `TELEGRAM_CHAT_ID`: por defecto `@mapachefino`.
 
 ## Béisbol caribeño (LVBP, LIDOM) y picks manuales

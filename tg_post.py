@@ -11,6 +11,7 @@ Env: TELEGRAM_BOT_TOKEN (secreto; sin él no hace nada)  TELEGRAM_CHAT_ID (por d
 import html
 import json
 import os
+import sys
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -115,6 +116,52 @@ def send(text, reply_to=None):
     return out["result"]["message_id"]
 
 
+def weekly_text(rows):
+    """Resumen de la semana (últimos 7 días) y acumulado desde el inicio."""
+    def stats(rs):
+        w = [r for r in rs if r.get("result") == "W"]
+        l = [r for r in rs if r.get("result") == "L"]
+        v = [r for r in rs if r.get("result") == "V"]
+        units = sum(r["odds"] - 1 for r in w) - len(l)
+        staked = len(w) + len(l)
+        return len(w), len(l), len(v), units, (units / staked if staked else 0.0)
+    start = NOW - timedelta(days=7)
+    week = [r for r in rows if r.get("result") and when(r["commence"])[0] >= start]
+    pend = [r for r in rows if not r.get("result") and start <= when(r["commence"])[0] <= NOW]
+    w, l, v, u, roi = stats(week)
+    tw, tl, tv, tu, troi = stats([r for r in rows if r.get("result")])
+    if not week and not pend:
+        return None
+    sign = lambda x: f"+{x:.2f}" if x >= 0 else f"{x:.2f}"
+    best = max((r for r in week if r.get("result") == "W"), key=lambda r: r["odds"], default=None)
+    lines = ["🦝 <b>Resumen de la semana</b>", "",
+             f"✅ Ganados: {w}   ❌ Perdidos: {l}" + (f"   ↩️ Nulos: {v}" if v else ""),
+             f"Unidades: <b>{sign(u)} u</b>   ·   ROI: <b>{roi * 100:+.1f} %</b>"]
+    if best:
+        lines.append(f"Mejor acierto: {html.escape(best['selection'])} a {best['odds']:.2f}")
+    if pend:
+        lines.append(f"Pendientes de liquidar: {len(pend)}")
+    lines += ["", f"<b>Desde el inicio:</b> {tw}-{tl}" + (f"-{tv}" if tv else "") +
+              f" · {sign(tu)} u · ROI {troi * 100:+.1f} %", "",
+              "Nada se borra: el historial completo está en mapachefino.github.io",
+              "+18 · Juega con responsabilidad"]
+    return "\n".join(lines)
+
+
+def weekly(state, rows):
+    key = (NOW - timedelta(hours=4)).strftime("%G-W%V")
+    if state.get("weekly") == key:
+        print("El resumen de esta semana ya salió.")
+        return
+    text = weekly_text(rows)
+    if not text:
+        print("Semana sin señales: no hay resumen.")
+        return
+    send(text)
+    state["weekly"] = key
+    print("Resumen semanal publicado.")
+
+
 def main():
     if not TOKEN and not DRY:
         print("Sin TELEGRAM_BOT_TOKEN: no se publica nada.")
@@ -123,6 +170,12 @@ def main():
     rows = load(os.path.join(DIR, "signals_log.json"), {}).get("rows", []) + \
         load(os.path.join(DIR, "props_log.json"), {}).get("rows", [])
     rows.sort(key=lambda r: (r.get("issued") or "", r["eid"]))
+    if (sys.argv[1:] or [""])[0] == "weekly":
+        weekly(state, rows)
+        if not DRY:
+            with open(STATE, "w", encoding="utf-8") as f:
+                json.dump(state, f, ensure_ascii=False, indent=1)
+        return
     new = done = 0
     for r in rows:
         key = r["eid"] if r.get("market") else f"{r['eid']}|{r['selection']}"
