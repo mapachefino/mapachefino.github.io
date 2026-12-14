@@ -1,6 +1,51 @@
 {
- "generated": "2026-12-14T17:07:06Z",
- "rows": [],
- "settled_at": "2026-12-14T17:07:06Z",
- "remaining": "378"
+ "generated": "2026-12-14T17:22:03Z",
+ "rows": [
+  {
+   "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Boston Celtics",
+   "away": "Washington Wizards",
+   "market": "player_points",
+   "player": "Bilal Coulibaly",
+   "line": 7.5,
+   "side": "Under",
+   "selection": "Bilal Coulibaly: Menos de 7.5 puntos",
+   "book": "Bovada",
+   "odds": 1.74,
+   "fair_p": 0.61602,
+   "edge": 0.04131,
+   "books": 5,
+   "fair_mean": 6.5,
+   "commence": "2026-12-15T00:40:00Z",
+   "issued": "2026-12-14T17:22:03Z",
+   "result": null,
+   "actual": null
+  },
+  {
+   "eid": "8c46b2e825f00219fbdec92b9216d252|player_rebounds|dominickbarlow|5.5|Under",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Orlando Magic",
+   "away": "Philadelphia 76ers",
+   "market": "player_rebounds",
+   "player": "Dominick Barlow",
+   "line": 5.5,
+   "side": "Under",
+   "selection": "Dominick Barlow: Menos de 5.5 rebotes",
+   "book": "DraftKings",
+   "odds": 1.69,
+   "fair_p": 0.63122,
+   "edge": 0.0395,
+   "books": 6,
+   "fair_mean": 4.7,
+   "commence": "2026-12-15T00:10:00Z",
+   "issued": "2026-12-14T17:22:03Z",
+   "result": null,
+   "actual": null
+  }
+ ],
+ "settled_at": "2026-12-14T17:22:03Z",
+ "remaining": "370"
 }
