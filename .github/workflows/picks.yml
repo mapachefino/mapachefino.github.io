@@ -1,0 +1,40 @@
+name: Picks del Mapache
+
+on:
+  schedule:
+    - cron: "40 13,21 * * *"  # 9:40 y 17:40 hora de Caracas
+  workflow_dispatch:          # boton para ejecutarlo a mano
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mapache-picks
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Buscar cuotas con valor
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          # Solo ganador del partido (h2h): es lo que usan los picks y gasta 1 credito por liga.
+          SPORT_KEYS: ${{ vars.SPORT_KEYS || 'basketball_nba,soccer_mexico_ligamx,soccer_uefa_champs_league' }}
+          REGIONS: ${{ vars.REGIONS || 'eu' }}
+          MARKETS: h2h
+          MIN_EDGE: ${{ vars.MIN_EDGE || '0.03' }}
+          OUT_DIR: data/odds
+        run: python odds_board.py board
+
+      - name: Guardar los datos
+        run: |
+          git config user.name "mapache-bot"
+          git config user.email "mapache-bot@users.noreply.github.com"
+          git add data/odds/
+          git diff --cached --quiet || (git commit -m "Actualizar picks" && git push)
