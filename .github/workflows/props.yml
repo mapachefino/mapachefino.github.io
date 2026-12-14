@@ -2,7 +2,7 @@ name: Props del Mapache
 
 on:
   schedule:
-    - cron: "10 17 * * *"   # 1:10 pm hora de Caracas: busca props NBA del dia
+    - cron: "50 21 * * *"   # 5:50 pm hora de Caracas: busca props NBA cerca del inicio (ya con noticias de alineaciones)
     - cron: "20 12 * * *"   # 8:20 am hora de Caracas: liquida los de anoche (no gasta creditos)
   workflow_dispatch:
 
@@ -25,9 +25,9 @@ jobs:
       - name: Props con valor
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          MIN_EDGE: ${{ vars.MIN_EDGE || '0.03' }}
-          PROP_MARKETS: ${{ vars.PROP_MARKETS || 'player_points' }}
-          PROP_MAX_EVENTS: ${{ vars.PROP_MAX_EVENTS || '6' }}
+          PROP_MIN_EDGE: ${{ vars.PROP_MIN_EDGE }}
+          PROP_MARKETS: ${{ vars.PROP_MARKETS }}
+          PROP_MAX_EVENTS: ${{ vars.PROP_MAX_EVENTS }}
           PROP_MAX_PICKS: ${{ vars.PROP_MAX_PICKS || '2' }}
         run: python props.py ${{ github.event.schedule == '20 12 * * *' && 'settle' || '' }}
 
