@@ -330,14 +330,20 @@ def scan(log):
         if inj == "Out":
             continue
         f = form(logs, row["market"], row["line"])
-        if not f:
-            print(f"  sin historial en ESPN: {row['selection']} (se descarta)")
+        if not f and logs:
+            print(f"  pocos partidos en ESPN: {row['selection']} (se descarta)")
             continue
-        ok, reasons = form_check(row, f)
+        if not f:  # ESPN no respondió o no encontró al jugador: sale igual, sin razones de forma
+            print(f"  sin datos de ESPN para {row['player']}: se publica sin filtro de forma")
+            ok, reasons = True, []
+        else:
+            ok, reasons = form_check(row, f)
         if not ok:
             print(f"  la forma lo contradice: {row['selection']} (L10 {f['over10']}/{f['n10']} over, z {f['z']})")
             continue
-        row["reasons"], row["form"] = reasons, f
+        row["reasons"] = reasons
+        if f:
+            row["form"] = f
         log["rows"].append(row)
         used_players.add((row["eid"].split("|")[0], norm(row["player"])))
         added += 1
