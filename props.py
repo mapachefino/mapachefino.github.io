@@ -78,6 +78,9 @@ def save(log):
 
 
 # ---------------------------------------------------------------- señales
+NEAR = []  # mejores bordes vistos aunque no lleguen al umbral (diagnóstico)
+
+
 def find_value(event):
     """Devuelve candidatos (edge, row) de un partido con sus props."""
     lines = {}  # (market, player, point) -> {book: {"Over": p, "Under": p}}
@@ -97,6 +100,7 @@ def find_value(event):
         for side, fair in (("Over", fair_over), ("Under", 1 - fair_over)):
             book, best = max(((b, v[side]) for b, v in pairs.items()), key=lambda x: x[1])
             edge = fair - 1 / best
+            NEAR.append((edge, f"{player} {side} {point:g} @ {best} ({book}, {len(pairs)} casas)"))
             if MIN_EDGE <= edge <= MAX_EDGE:
                 word = "Más" if side == "Over" else "Menos"
                 out.append((edge, {
@@ -131,9 +135,12 @@ def scan(log):
             print(f"  {ev['away_team']} @ {ev['home_team']}: sin datos ({e})")
             continue
         found = find_value(data)
-        print(f"  {ev['away_team']} @ {ev['home_team']}: {len(found)} líneas con valor")
+        nb = len(data.get("bookmakers", []))
+        print(f"  {ev['away_team']} @ {ev['home_team']}: {nb} casas, {len(found)} líneas con valor")
         cands += found
     cands.sort(key=lambda x: -x[0])
+    for e, txt in sorted(NEAR, key=lambda x: -x[0])[:5]:
+        print(f"    más cerca: {txt} -> {e*100:+.2f} %")
     added = 0
     for edge, row in cands:
         if added >= room:
