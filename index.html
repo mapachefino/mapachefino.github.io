@@ -157,6 +157,21 @@ select{background:var(--night2);border:1px solid var(--line);border-radius:10px;
 .tally i.on{background:#1F7A70}
 .p-why{font-size:24px;line-height:1.25;margin:14px 0 0}
 .p-why b{color:#C2410C}
+.p-why.sm{font-size:19px}
+.p-rs{list-style:none;margin:10px 0 0;padding:0;font-size:13.5px;color:#3B3946;display:grid;gap:3px}
+.p-rs li::before{content:"✓ ";color:#0F8A7E;font-weight:700}
+.hotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.hotc{border-radius:18px;padding:16px 18px;background:linear-gradient(160deg,#1A1F2E,#0E111A);border:1px solid var(--line);position:relative;overflow:hidden}
+.hotc.cold{border-color:rgba(63,224,208,.35)}
+.hotc .ic{font-size:26px;position:absolute;right:14px;top:10px}
+.hotc b{font-family:var(--fd);font-size:24px;letter-spacing:.01em;color:#fff;display:block;padding-right:34px}
+.hotc .g{font-size:13px;color:var(--mut);margin:2px 0 10px}
+.hotc .n{display:flex;gap:16px;align-items:baseline}
+.hotc .n strong{font-family:var(--fd);font-size:34px;color:var(--or);text-shadow:var(--glow-or)}
+.hotc.cold .n strong{color:var(--tl);text-shadow:var(--glow-tl)}
+.hotc .n span{font-size:13px;color:var(--mut)}
+.hotc .ln{margin-top:8px;font-size:13.5px;color:#D9D4E6}
+.hot-empty{color:var(--mut)}
 .p-meta{margin-top:16px;font-size:13.5px;color:#55535F;display:grid;gap:4px}
 .hint{font-size:12px;color:#8A8794}
 .more{margin-top:34px}
@@ -255,7 +270,7 @@ footer{color:var(--mut);font-size:13.5px;padding:26px 20px 120px;text-align:cent
 <header id="hdr">
   <div class="wrap hd">
     <a class="brand" href="#top" aria-label="Mapache Fino, inicio"><img src="assets/mapache-avatar.png" alt=""><span>Mapache Fino</span></a>
-    <nav aria-label="Secciones"><a href="#picks">Picks de hoy</a><a href="#historial">Historial</a><a href="#calculadora">Calculadora</a><a href="#como">Cómo trabajo</a><a href="#faq">Preguntas</a></nav>
+    <nav aria-label="Secciones"><a href="#picks">Picks de hoy</a><a href="#calientes">Calientes 🔥</a><a href="#historial">Historial</a><a href="#calculadora">Calculadora</a><a href="#como">Cómo trabajo</a><a href="#faq">Preguntas</a></nav>
     <a class="btn btn-neon" href="https://t.me/mapachefino" target="_blank" rel="noopener">Únete gratis</a>
   </div>
 </header>
@@ -304,6 +319,13 @@ footer{color:var(--mut);font-size:13.5px;padding:26px 20px 120px;text-align:cent
       </div>
       <div id="today"></div>
       <p class="upd" id="upd"></p>
+    </div>
+  </section>
+
+  <section id="calientes">
+    <div class="wrap">
+      <div class="sh"><div><h2>Jugadores calientes</h2><p>Quién viene anotando más de lo normal en sus últimos 5 partidos, comparado con su temporada. Son datos para mirar, no picks.</p></div></div>
+      <div id="hotList" class="hotgrid"><p class="hot-empty">El Mapache actualiza esta lista cada tarde, antes de los partidos.</p></div>
     </div>
   </section>
 
@@ -429,11 +451,22 @@ function page(r, hot, interactive=true){
   if(!interactive) return `<div class="page"><div class="in">${front}</div></div>`;
   const back = `<div class="face back">
       <div class="p-top"><span class="p-tag">Por qué</span><span>${esc(r.league)}</span></div>
-      <p class="hand p-why">${why}</p>
+      <p class="hand p-why${(r.reasons||[]).length?" sm":""}">${why}</p>
+      ${(r.reasons||[]).length?`<ul class="p-rs">${r.reasons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
       <div class="p-meta">${e>0?`<span>Valor: +${(e*100).toFixed(1)} puntos</span>`:""}${r.book?`<span>Cuota de referencia: ${esc(r.book)}</span>`:""}<span>Anotado: ${r.issued?when(r.issued,{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"antes del juego"}</span></div>
       <div class="p-foot"><span></span><span class="hint">Toca para volver</span></div>
     </div>`;
   return `<button class="page" type="button" aria-pressed="false" aria-label="${esc(isProp?r.selection:esSel(r.selection))}, cuota ${fmtOdds(r.odds)}. Ver por qué"><div class="in">${front}${back}</div></button>`;
+}
+
+function renderHot(h){
+  const box = $("hotList"); if(!box || !h) return;
+  const card = (x, cold) => `<div class="hotc${cold?" cold":""}"><span class="ic">${cold?"🧊":"🔥"}</span>
+      <b>${esc(x.player)}</b><div class="g">${esc(x.away)} @ ${esc(x.home)} · ${when(x.commence,{weekday:"short",hour:"numeric",minute:"2-digit"})}</div>
+      <div class="n"><strong>${x.l5}</strong><span>pts en sus últimos 5<br>temporada: ${x.season}</span></div>
+      <div class="ln">Línea de hoy: ${x.line} puntos</div></div>`;
+  const items = [...(h.hot||[]).map(x=>card(x,false)), ...(h.cold||[]).map(x=>card(x,true))];
+  if(items.length) box.innerHTML = items.join("");
 }
 
 function upcoming(){
@@ -568,8 +601,9 @@ async function init(){
   ["cOdds","cStake"].forEach(id => $(id).addEventListener("input", calc)); calc();
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(renderHistory, 150); });
 
-  const [log, manual, board, props] = await Promise.all([getJSON("odds/signals_log.json"), getJSON("picks_manual.json"), getJSON("odds/board.json"), getJSON("odds/props_log.json")]);
+  const [log, manual, board, props, hotData] = await Promise.all([getJSON("odds/signals_log.json"), getJSON("picks_manual.json"), getJSON("odds/board.json"), getJSON("odds/props_log.json"), getJSON("odds/hot.json")]);
   S.board = board;
+  renderHot(hotData);
   S.rows = [...((log && log.rows) || []), ...((props && props.rows) || []), ...((manual && manual.rows) || [])].filter(r => r && r.odds > 1 && r.commence);
   const leagues = [...new Set(S.rows.map(r => r.league).filter(Boolean))].sort();
   $("lg").insertAdjacentHTML("beforeend", leagues.map(l => `<option>${esc(l)}</option>`).join(""));

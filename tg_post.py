@@ -63,12 +63,26 @@ def signal_text(r):
         pick = "Empate" if sel.lower() == "draw" else f"Gana {sel}"
         why = (f"las casas de referencia le dan un {r['fair_p'] * 100:.0f} %, pero la cuota paga como si fuera "
                f"{100 / r['odds']:.0f} % (+{r['edge'] * 100:.1f} %).")
+    extra = "".join(f"\n• {e(x)}" for x in r.get("reasons") or [])
     return (f"{head} · {e(liga)} {LIGA_EMOJI.get(liga, '⚽')}\n"
             f"{e(r['away'])} @ {e(r['home'])} · {hora(local)} (Caracas)\n\n"
             f"<b>{e(pick)}</b>\n"
             f"Cuota: {r['odds']:.2f} ({american(r['odds'])}) en {e(r['book'])}\n"
-            f"Por qué: {e(why)}\n\n"
+            f"Por qué: {e(why)}{extra}\n\n"
             f"1 unidad · +18 · Juega con responsabilidad")
+
+
+def hot_text(h):
+    e = html.escape
+    def line(x, icon):
+        return (f"{icon} <b>{e(x['player'])}</b> ({e(x['away'].split()[-1])} @ {e(x['home'].split()[-1])}): "
+                f"{x['l5']:g} pts en sus últimos 5 vs {x['season']:g} en la temporada · línea hoy {x['line']:g}")
+    parts = ["🦝 <b>Jugadores calientes de hoy</b> · NBA", ""]
+    parts += [line(x, "🔥") for x in h.get("hot", [])] or ["🔥 Nadie anda especialmente encendido hoy."]
+    if h.get("cold"):
+        parts += ["", "<b>Y los que vienen fríos</b>"] + [line(x, "🧊") for x in h["cold"]]
+    parts += ["", "Solo datos, no son picks. Los picks salen aparte con su cuota."]
+    return "\n".join(parts)
 
 
 def result_text(r):
@@ -129,6 +143,13 @@ def main():
                 done += 1
             except Exception as ex:
                 print(f"No se pudo publicar el resultado de {key}: {ex}")
+    hot = load(os.path.join(DIR, "hot.json"), {})
+    if hot.get("date") and hot.get("date") != state.get("hot_date") and (hot.get("hot") or hot.get("cold")):
+        try:
+            send(hot_text(hot))
+            state["hot_date"] = hot["date"]
+        except Exception as ex:
+            print(f"No se pudo publicar la lista de calientes: {ex}")
     if not DRY:
         with open(STATE, "w", encoding="utf-8") as f:
             json.dump(state, f, ensure_ascii=False, indent=1)

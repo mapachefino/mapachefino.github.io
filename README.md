@@ -44,6 +44,8 @@ Nada se borra.
 La receta: las casas no siempre ponen la misma línea (23.5 en una, 25.5 en otra), y ahí está casi todo el valor de los props. Cada casa se convierte en una estimación de la media del jugador a partir de su línea y su probabilidad sin margen. La media justa es la mediana de las otras casas, y con ella se calcula cuánto vale cada línea y cuota.
 
 - Señal: valor de al menos 1 % (`PROP_MIN_EDGE`), cuota entre 1.65 y 2.40 (nada de batacazos) y como máximo 2 al día.
+- Forma del jugador (ESPN, gratis): cada candidato se revisa con el registro de partidos del jugador. Se descarta si la forma lo contradice (frío para un "más de", caliente para un "menos de", o 3 o menos de 10 a favor) y el post lleva las razones ("cumplió 8 de sus últimos 10", promedio de los últimos 5, minutos).
+- Jugadores calientes: `data/odds/hot.json` (últimos 5 vs temporada en puntos, z ≥ 1.5 🔥 / ≤ -1.5 🧊) para la web y un post diario en Telegram. Son datos, no picks.
 - Liquidación: a las 8:20 am con el boxscore de ESPN, sin gastar créditos. Si el jugador no juega, la señal queda nula.
 - Costo: 1 crédito por partido y mercado. Con 4 partidos × 2 mercados son unos 8 al día.
 - Variables opcionales: `PROP_MARKETS`, `PROP_MAX_EVENTS`, `PROP_MAX_PICKS`, `PROP_MIN_EDGE`.

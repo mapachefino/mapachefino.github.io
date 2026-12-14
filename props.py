@@ -20,7 +20,8 @@ from datetime import datetime, timedelta, timezone
 from statistics import NormalDist
 
 API = "https://api.the-odds-api.com/v4"
-ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
+ESPN = "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba"   # site.api da "Access Denied" en algunas redes
+ESPN_LOG = "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/{}/gamelog"
 SPORT = "basketball_nba"
 KEY = os.environ.get("ODDS_API_KEY", "")
 MARKETS = os.environ.get("PROP_MARKETS") or "player_points,player_rebounds"
@@ -32,6 +33,7 @@ MIN_BOOKS = int(os.environ.get("PROP_MIN_BOOKS", "4"))        # casas mínimas q
 MIN_EDGE = float(os.environ.get("PROP_MIN_EDGE") or "0.01")
 MAX_EDGE = float(os.environ.get("PROP_MAX_EDGE", "0.12"))     # más que esto suele ser una línea vieja o un error
 OUT = os.path.join(os.environ.get("OUT_DIR", "data/odds"), "props_log.json")
+HOT_OUT = os.path.join(os.environ.get("OUT_DIR", "data/odds"), "hot.json")
 
 LABEL = {"player_points": "puntos", "player_rebounds": "rebotes", "player_assists": "asistencias",
          "player_threes": "triples"}
@@ -144,6 +146,150 @@ def find_value(event):
     return out
 
 
+# ---------------------------------------------------------------- forma del jugador (ESPN, gratis)
+# Columnas del gamelog de ESPN -> estadística de cada mercado.
+LOG_COL = {"player_points": "points", "player_rebounds": "totalRebounds", "player_assists": "assists",
+           "player_threes": "threePointFieldGoalsMade-threePointFieldGoalsAttempted"}
+_TEAMS, _ROSTER, _LOGS = {}, {}, {}
+
+
+def espn_team_ids(commence):
+    """{nickname: id de ESPN} de los equipos que juegan ese día (fecha de EE. UU.)."""
+    day = (datetime.fromisoformat(commence.replace("Z", "+00:00")) - timedelta(hours=5)).strftime("%Y%m%d")
+    if day not in _TEAMS:
+        out = {}
+        try:
+            for ev in get(f"{ESPN}/scoreboard", {"dates": day}).get("events", []):
+                for c in ev["competitions"][0]["competitors"]:
+                    out[nickname(c["team"]["displayName"])] = c["team"]["id"]
+        except Exception as e:
+            print(f"ESPN scoreboard {day}: {e}")
+        _TEAMS[day] = out
+    return _TEAMS[day]
+
+
+def espn_roster(team_id):
+    """{nombre normalizado: (id de atleta, estado de lesión o None)}."""
+    if team_id not in _ROSTER:
+        out = {}
+        try:
+            for a in get(f"{ESPN}/teams/{team_id}/roster").get("athletes", []):
+                inj = (a.get("injuries") or [{}])[0].get("status")
+                out[norm(a.get("displayName"))] = (a["id"], inj)
+        except Exception as e:
+            print(f"ESPN roster {team_id}: {e}")
+        _ROSTER[team_id] = out
+    return _ROSTER[team_id]
+
+
+def espn_gamelog(athlete_id):
+    """Partidos de temporada regular, el más reciente primero: [{min, points, totalRebounds, ...}]."""
+    if athlete_id not in _LOGS:
+        games = []
+        try:
+            d = get(ESPN_LOG.format(athlete_id))
+            names, dates = d.get("names", []), d.get("events", {})
+            for st in d.get("seasonTypes", []):
+                if "Regular Season" not in st.get("displayName", ""):
+                    continue
+                for cat in st.get("categories", []):
+                    for g in cat.get("events", []):
+                        row = {"date": dates.get(g["eventId"], {}).get("gameDate", "")}
+                        for n, v in zip(names, g.get("stats", [])):
+                            try:
+                                row[n] = float(str(v).split("-")[0])
+                            except ValueError:
+                                pass
+                        games.append(row)
+                break  # solo la temporada regular más reciente
+        except Exception as e:
+            print(f"ESPN gamelog {athlete_id}: {e}")
+        games.sort(key=lambda g: g["date"], reverse=True)
+        _LOGS[athlete_id] = [g for g in games if g.get("minutes", 0) > 0]
+    return _LOGS[athlete_id]
+
+
+def player_logs(player, home, away, commence):
+    ids = espn_team_ids(commence)
+    for team in (home, away):
+        tid = ids.get(nickname(team))
+        if tid:
+            hit = espn_roster(tid).get(norm(player))
+            if hit:
+                return espn_gamelog(hit[0]), hit[1]
+    return [], None
+
+
+def form(logs, market, line=None):
+    """Forma reciente vs su temporada. z >= 1.5 caliente, z <= -1.5 frío."""
+    col = LOG_COL.get(market)
+    vals = [g[col] for g in logs if col in g]
+    if col is None or len(vals) < 8:
+        return None
+    season = sum(vals) / len(vals)
+    sd = max((sum((v - season) ** 2 for v in vals) / len(vals)) ** 0.5, 1.0)
+    l5 = sum(vals[:5]) / 5
+    mins = [g.get("minutes", 0) for g in logs]
+    f = {"season": round(season, 1), "l5": round(l5, 1), "z": round((l5 - season) / (sd / 5 ** 0.5), 2),
+         "min_l3": round(sum(mins[:3]) / 3, 1), "min_season": round(sum(mins) / len(mins), 1), "games": len(vals)}
+    if line is not None:
+        last10 = vals[:10]
+        f["over10"] = sum(v > line for v in last10)
+        f["under10"] = sum(v < line for v in last10)
+        f["n10"] = len(last10)
+    return f
+
+
+def form_check(row, f):
+    """(sirve, razones). La forma no decide el valor; solo descarta lo que la contradice y explica el pick."""
+    over = row["side"] == "Over"
+    word = LABEL.get(row["market"], "")
+    hits = f["over10"] if over else f["under10"]
+    if (over and f["z"] <= -1.5) or (not over and f["z"] >= 1.5):
+        return False, []
+    if hits <= 3:  # 3 o menos de 10 a favor: la forma va en contra
+        return False, []
+    reasons = [f"Cumplió {hits} de sus últimos {f['n10']}"]
+    if (f["l5"] - row["line"]) * (1 if over else -1) > 0:
+        reasons.append(f"Promedia {f['l5']:g} {word} en los últimos 5 (temporada {f['season']:g})")
+    dmin = f["min_l3"] - f["min_season"]
+    if abs(dmin) >= 3 and (dmin > 0) == over:
+        reasons.append(f"Viene jugando {'más' if dmin > 0 else 'menos'} minutos ({f['min_l3']:g} vs {f['min_season']:g})")
+    if over and f["z"] >= 1.5:
+        reasons.append("Jugador caliente 🔥")
+    if not over and f["z"] <= -1.5:
+        reasons.append("Jugador frío 🧊")
+    return True, reasons
+
+
+def hot_list(events_data):
+    """Jugadores calientes y fríos (puntos) de los partidos revisados, con su línea de hoy."""
+    seen, rows = set(), []
+    for ev in events_data:
+        lines = {}
+        for bk in ev.get("bookmakers", []):
+            for mk in bk.get("markets", []):
+                if mk["key"] != "player_points":
+                    continue
+                for o in mk.get("outcomes", []):
+                    if o.get("description") and o.get("point") is not None:
+                        lines.setdefault(o["description"], []).append(float(o["point"]))
+        for player, pts in lines.items():
+            if norm(player) in seen:
+                continue
+            seen.add(norm(player))
+            logs, inj = player_logs(player, ev["home_team"], ev["away_team"], ev["commence_time"])
+            f = form(logs, "player_points")
+            if not f or inj == "Out" or f["season"] < 8:
+                continue
+            line = sorted(pts)[len(pts) // 2]
+            rows.append({"player": player, "home": ev["home_team"], "away": ev["away_team"],
+                         "commence": ev["commence_time"], "line": line, **f})
+    hot = sorted([r for r in rows if r["z"] >= 1.5], key=lambda r: -r["z"])[:5]
+    cold = sorted([r for r in rows if r["z"] <= -1.5], key=lambda r: r["z"])[:3]
+    return {"date": (NOW - timedelta(hours=5)).strftime("%Y-%m-%d"), "generated": iso(NOW), "hot": hot, "cold": cold}
+
+
 def scan(log):
     today = [r for r in log["rows"] if r.get("issued") and datetime.fromisoformat(r["issued"].replace("Z", "+00:00")) > NOW - timedelta(hours=20)]
     room = MAX_PICKS - len(today)
@@ -156,7 +302,7 @@ def scan(log):
     print(f"Partidos a revisar: {len(events)}")
     seen = {r["eid"] for r in log["rows"]}
     used_players = {(r["eid"].split("|")[0], norm(r["player"])) for r in log["rows"]}  # 1 por jugador y partido
-    cands = []
+    cands, events_data = [], []
     for ev in events:
         try:
             data = get(f"{API}/sports/{SPORT}/events/{ev['id']}/odds",
@@ -164,6 +310,9 @@ def scan(log):
         except Exception as e:  # un partido sin props no debe tumbar la corrida
             print(f"  {ev['away_team']} @ {ev['home_team']}: sin datos ({e})")
             continue
+        data.setdefault("home_team", ev["home_team"]); data.setdefault("away_team", ev["away_team"])
+        data.setdefault("commence_time", ev["commence_time"])
+        events_data.append(data)
         found = find_value(data)
         nb = len(data.get("bookmakers", []))
         print(f"  {ev['away_team']} @ {ev['home_team']}: {nb} casas, {len(found)} líneas con valor")
@@ -177,11 +326,30 @@ def scan(log):
             break
         if row["eid"] in seen or (row["eid"].split("|")[0], norm(row["player"])) in used_players:
             continue
+        logs, inj = player_logs(row["player"], row["home"], row["away"], row["commence"])
+        if inj == "Out":
+            continue
+        f = form(logs, row["market"], row["line"])
+        if not f:
+            print(f"  sin historial en ESPN: {row['selection']} (se descarta)")
+            continue
+        ok, reasons = form_check(row, f)
+        if not ok:
+            print(f"  la forma lo contradice: {row['selection']} (L10 {f['over10']}/{f['n10']} over, z {f['z']})")
+            continue
+        row["reasons"], row["form"] = reasons, f
         log["rows"].append(row)
         used_players.add((row["eid"].split("|")[0], norm(row["player"])))
         added += 1
         print(f"SEÑAL: {row['selection']} @ {row['odds']} ({row['book']}), valor +{edge*100:.1f}")
     print(f"Señales nuevas: {added}. Créditos restantes: {LEFT['remaining']}")
+    try:
+        hot = hot_list(events_data)
+        with open(HOT_OUT, "w", encoding="utf-8") as fh:
+            json.dump(hot, fh, ensure_ascii=False, indent=1)
+        print(f"Calientes: {[h['player'] for h in hot['hot']]} | Fríos: {[c['player'] for c in hot['cold']]}")
+    except Exception as e:
+        print(f"No se pudo armar la lista de calientes: {e}")
 
 
 # ---------------------------------------------------------------- liquidación (ESPN)
