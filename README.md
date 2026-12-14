@@ -49,6 +49,13 @@ La receta: las casas no siempre ponen la misma línea (23.5 en una, 25.5 en otra
 - Variables opcionales: `PROP_MARKETS`, `PROP_MAX_EVENTS`, `PROP_MAX_PICKS`, `PROP_MIN_EDGE`.
 - En partidos (`odds_board.py`) las señales tienen cuota máxima 3.0 (`MAX_ODDS`).
 
+## Telegram
+
+`.github/workflows/telegram.yml` se ejecuta cuando terminan los flujos de picks o de props. Con `tg_post.py` publica cada señal nueva en el canal, solo si el partido todavía no empezó, y al liquidarse responde al mensaje con ✅ / ❌ / ↩️. Lo ya publicado queda en `data/odds/tg_state.json`.
+
+- Secreto `TELEGRAM_BOT_TOKEN`: el token que da @BotFather. El bot tiene que ser administrador del canal, con permiso para publicar.
+- Variable opcional `TELEGRAM_CHAT_ID`: por defecto `@mapachefino`.
+
 ## Béisbol caribeño (LVBP, LIDOM) y picks manuales
 
 The Odds API no cubre las ligas de invierno del Caribe. Esos picks se añaden a mano en `data/picks_manual.json`, **antes del juego**:
