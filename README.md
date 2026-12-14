@@ -39,7 +39,7 @@ Nada se borra.
 
 ## Props de jugadores (NBA)
 
-`.github/workflows/props.yml` ejecuta `props.py` una vez al día, a la 1:10 pm hora de Caracas. Busca líneas de jugador (puntos, por defecto) en las casas de EE. UU. y calcula la probabilidad justa como el consenso sin margen de todas las casas que dan la misma línea (mínimo 4). Registra como máximo 2 señales al día con valor entre 3 y 12 puntos.
+`.github/workflows/props.yml` ejecuta `props.py` una vez al día, a la 1:10 pm hora de Caracas. Busca líneas de jugador (puntos, por defecto) en las casas de EE. UU. y calcula la probabilidad justa como el consenso sin margen de todas las casas que dan la misma línea (mínimo 4). Registra como máximo 2 señales al día con valor entre 1 y 12 puntos (umbral propio: variable `PROP_MIN_EDGE`, por defecto 0.01; los partidos usan `MIN_EDGE`).
 
 A las 8:20 am liquida las del día anterior con el boxscore de ESPN, sin gastar créditos. Si el jugador no juega, la señal queda nula.
 

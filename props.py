@@ -2,7 +2,7 @@
 
 Busca líneas de jugador (puntos por defecto) en las casas de EE. UU. de The Odds API,
 calcula la probabilidad justa como el consenso sin margen de todas las casas que dan la
-misma línea, y registra como señal la mejor cuota que pague al menos MIN_EDGE por encima.
+misma línea, y registra como señal la mejor cuota que pague al menos PROP_MIN_EDGE (1 % por defecto) por encima.
 Solo 1-2 señales al día. Al día siguiente liquida cada señal con el boxscore de ESPN.
 
 Uso:  python props.py          -> liquida pendientes y busca señales nuevas
@@ -26,7 +26,8 @@ REGIONS = os.environ.get("PROP_REGIONS", "us")
 MAX_EVENTS = int(os.environ.get("PROP_MAX_EVENTS", "6"))      # partidos revisados por día (1 crédito c/u por mercado)
 MAX_PICKS = int(os.environ.get("PROP_MAX_PICKS", "2"))        # señales por día como máximo
 MIN_BOOKS = int(os.environ.get("PROP_MIN_BOOKS", "4"))        # casas mínimas con la misma línea
-MIN_EDGE = float(os.environ.get("MIN_EDGE", "0.03"))
+# Umbral propio de los props (independiente del de partidos). Variable de repo PROP_MIN_EDGE para cambiarlo.
+MIN_EDGE = float(os.environ.get("PROP_MIN_EDGE") or "0.01")
 MAX_EDGE = float(os.environ.get("PROP_MAX_EDGE", "0.12"))     # más que esto suele ser una línea vieja o un error
 OUT = os.path.join(os.environ.get("OUT_DIR", "data/odds"), "props_log.json")
 
