@@ -1,0 +1,42 @@
+name: Props del Mapache
+
+on:
+  schedule:
+    - cron: "10 17 * * *"   # 1:10 pm hora de Caracas: busca props NBA del dia
+    - cron: "20 12 * * *"   # 8:20 am hora de Caracas: liquida los de anoche (no gasta creditos)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mapache-picks
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Props con valor
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          MIN_EDGE: ${{ vars.MIN_EDGE || '0.03' }}
+          PROP_MARKETS: ${{ vars.PROP_MARKETS || 'player_points' }}
+          PROP_MAX_EVENTS: ${{ vars.PROP_MAX_EVENTS || '6' }}
+          PROP_MAX_PICKS: ${{ vars.PROP_MAX_PICKS || '2' }}
+        run: python props.py ${{ github.event.schedule == '20 12 * * *' && 'settle' || '' }}
+
+      - name: Guardar los datos
+        run: |
+          git config user.name "mapache-bot"
+          git config user.email "mapache-bot@users.noreply.github.com"
+          git add data/odds/props_log.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualizar props"
+          git pull --rebase
+          git push
