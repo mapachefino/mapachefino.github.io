@@ -2,8 +2,10 @@ name: Picks del Mapache
 
 on:
   schedule:
-    - cron: "40 13,21 * * *"  # 9:40 y 17:40 hora de Caracas
-  workflow_dispatch:          # boton para ejecutarlo a mano
+    # Cada hora dentro de las ventanas, porque GitHub retrasa o salta las tareas programadas.
+    # El paso "Decidir" deja correr solo la primera de cada ventana (no gasta créditos de más).
+    - cron: "47 13-17,21-23 * * *"
+  workflow_dispatch:          # botón para ejecutarlo a mano (siempre corre)
 
 permissions:
   contents: write
@@ -21,10 +23,39 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Decidir si toca
+        id: gate
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' }}
+          # Ventanas en horas UTC: 13-18 = 9 am a 2 pm de Caracas; 21-24 = 5 pm a 8 pm de Caracas.
+          PICKS_WINDOWS: ${{ vars.PICKS_WINDOWS || '13-18,21-24' }}
+        run: |
+          python - <<'PY'
+          import json, os, datetime as d
+          now = d.datetime.now(d.timezone.utc)
+          try:
+              g = json.load(open("data/odds/board.json"))["generated"]
+              g = d.datetime.fromisoformat(str(g).replace("Z", "+00:00"))
+              if g.tzinfo is None:
+                  g = g.replace(tzinfo=d.timezone.utc)
+          except Exception:
+              g = now - d.timedelta(days=2)
+          start = None
+          for w in os.environ["PICKS_WINDOWS"].split(","):
+              a, b = (int(x) for x in w.split("-"))
+              if a <= now.hour < b:
+                  start = now.replace(hour=a, minute=0, second=0, microsecond=0)
+          go = os.environ.get("FORCE") == "true" or (start is not None and g < start)
+          print("Corre" if go else "No toca: ya corrió en esta ventana o está fuera de horario")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"go={'true' if go else 'false'}\n")
+          PY
+
       - name: Buscar cuotas con valor
+        if: steps.gate.outputs.go == 'true'
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          # Solo ganador del partido (h2h): es lo que usan los picks y gasta 1 credito por liga.
+          # Solo ganador del partido (h2h): es lo que usan los picks y gasta 1 crédito por liga.
           SPORT_KEYS: ${{ vars.SPORT_KEYS || 'basketball_nba,soccer_mexico_ligamx,soccer_uefa_champs_league' }}
           REGIONS: ${{ vars.REGIONS || 'eu' }}
           MARKETS: h2h
@@ -33,8 +64,12 @@ jobs:
         run: python odds_board.py board
 
       - name: Guardar los datos
+        if: steps.gate.outputs.go == 'true'
         run: |
           git config user.name "mapache-bot"
           git config user.email "mapache-bot@users.noreply.github.com"
           git add data/odds/
-          git diff --cached --quiet || (git commit -m "Actualizar picks" && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualizar picks"
+          git pull --rebase
+          git push
