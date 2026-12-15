@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T17:22:03Z",
+ "generated": "2026-12-15T22:03:10Z",
  "rows": [
   {
    "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
@@ -20,8 +20,8 @@
    "fair_mean": 6.5,
    "commence": "2026-12-15T00:40:00Z",
    "issued": "2026-12-14T17:22:03Z",
-   "result": null,
-   "actual": null
+   "result": "W",
+   "actual": 0.0
   },
   {
    "eid": "8c46b2e825f00219fbdec92b9216d252|player_rebounds|dominickbarlow|5.5|Under",
@@ -42,10 +42,88 @@
    "fair_mean": 4.7,
    "commence": "2026-12-15T00:10:00Z",
    "issued": "2026-12-14T17:22:03Z",
+   "result": "W",
+   "actual": 2.0
+  },
+  {
+   "eid": "e57194a2289b9f9bbc6466242a468a0b|player_points|sammerrill|6.5|Over",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Cleveland Cavaliers",
+   "away": "San Antonio Spurs",
+   "market": "player_points",
+   "player": "Sam Merrill",
+   "line": 6.5,
+   "side": "Over",
+   "selection": "Sam Merrill: Más de 6.5 puntos",
+   "book": "BetRivers",
+   "odds": 1.76,
+   "fair_p": 0.62969,
+   "edge": 0.06151,
+   "books": 6,
+   "fair_mean": 7.7,
+   "commence": "2026-12-16T01:11:00Z",
+   "issued": "2026-12-15T22:03:10Z",
    "result": null,
-   "actual": null
+   "actual": null,
+   "reasons": [
+    "Cumplió 4 de sus últimos 10",
+    "Promedia 9.8 puntos en los últimos 5 (temporada 7.9)"
+   ],
+   "form": {
+    "season": 7.9,
+    "l5": 9.8,
+    "z": 0.89,
+    "min_l3": 24.0,
+    "min_season": 23.6,
+    "games": 19,
+    "over10": 4,
+    "under10": 6,
+    "n10": 10
+   }
+  },
+  {
+   "eid": "bade1318616ed803656414ff90a37fb5|player_points|demarderozan|10.5|Under",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Portland Trail Blazers",
+   "away": "Denver Nuggets",
+   "market": "player_points",
+   "player": "DeMar DeRozan",
+   "line": 10.5,
+   "side": "Under",
+   "selection": "DeMar DeRozan: Menos de 10.5 puntos",
+   "book": "BetRivers",
+   "odds": 1.79,
+   "fair_p": 0.57903,
+   "edge": 0.02037,
+   "books": 6,
+   "fair_mean": 9.7,
+   "commence": "2026-12-16T04:10:00Z",
+   "issued": "2026-12-15T22:03:10Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 6 de sus últimos 10"
+   ],
+   "form": {
+    "season": 10.1,
+    "l5": 11.0,
+    "z": 0.4,
+    "min_l3": 24.7,
+    "min_season": 21.9,
+    "games": 21,
+    "over10": 4,
+    "under10": 6,
+    "n10": 10
+   }
   }
  ],
  "settled_at": "2026-12-14T17:22:03Z",
- "remaining": "370"
+ "remaining": "357",
+ "scans": {
+  "2026-12-15": {
+   "evening": "2026-12-15T22:03:10Z"
+  }
+ }
 }
