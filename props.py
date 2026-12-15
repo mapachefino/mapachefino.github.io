@@ -292,7 +292,9 @@ def hot_list(events_data):
 
 
 def scan(log, early=False):
-    today = [r for r in log["rows"] if r.get("issued") and datetime.fromisoformat(r["issued"].replace("Z", "+00:00")) > NOW - timedelta(hours=20)]
+    cday = lambda t: (t - timedelta(hours=4)).strftime("%Y-%m-%d")   # día de Caracas
+    today = [r for r in log["rows"] if r.get("issued")
+             and cday(datetime.fromisoformat(r["issued"].replace("Z", "+00:00"))) == cday(NOW)]
     room = MAX_PICKS - len(today)
     if room <= 0:
         print("Ya hay señales de hoy; no se busca más.")
@@ -301,14 +303,14 @@ def scan(log, early=False):
         until = NOW.replace(hour=23, minute=0, second=0, microsecond=0)
         if until <= NOW + timedelta(minutes=30):
             print("Ya no hay partidos tempranos por revisar.")
-            return
+            return False
     else:
         until = NOW + timedelta(hours=30)
     events = get(f"{API}/sports/{SPORT}/events", {"apiKey": KEY, "commenceTimeFrom": iso(NOW + timedelta(minutes=30)),
                                                    "commenceTimeTo": iso(until)})  # /events no gasta créditos
     if early and not events:
         print("Hoy no hay partidos antes de las 7 pm (Caracas): no se gasta nada.")
-        return
+        return False
     events = sorted(events, key=lambda e: e["commence_time"])[:MAX_EVENTS]
     print(f"Partidos a revisar: {len(events)}")
     seen = {r["eid"] for r in log["rows"]}
@@ -367,6 +369,7 @@ def scan(log, early=False):
         print(f"Calientes: {[h['player'] for h in hot['hot']]} | Fríos: {[c['player'] for c in hot['cold']]}")
     except Exception as e:
         print(f"No se pudo armar la lista de calientes: {e}")
+    return True
 
 
 # ---------------------------------------------------------------- liquidación (ESPN)
@@ -422,18 +425,50 @@ def settle(log):
             r["result"] = "V" if actual == r["line"] else ("W" if (actual > r["line"]) == (r["side"] == "Over") else "L")
         if r["result"]:
             print(f"Liquidado: {r['selection']} -> {r['result']} (real: {actual})")
-    log["settled_at"] = iso(NOW)
+    pass
+
+
+def plan(log):
+    """Qué toca hacer en esta corrida (el flujo corre cada hora porque GitHub retrasa o salta
+    las tareas programadas; aquí se decide para no gastar créditos dos veces)."""
+    day = (NOW - timedelta(hours=4)).strftime("%Y-%m-%d")   # día de Caracas
+    done = log.setdefault("scans", {}).setdefault(day, {})
+    for k in list(log["scans"]):                            # solo guarda la última semana
+        if k < (NOW - timedelta(days=7)).strftime("%Y-%m-%d"):
+            del log["scans"][k]
+    h = NOW.hour + NOW.minute / 60
+    skip = {int(x) for x in (os.environ.get("PROP_SKIP_DAYS") or "").split(",") if x.strip().isdigit()}
+    if (NOW - timedelta(hours=4)).weekday() in skip:        # 0 = lunes (variable PROP_SKIP_DAYS)
+        return None, done
+    if "evening" not in done and (h >= 21.5 or h < 3):      # desde las 5:30 pm de Caracas
+        return "evening", done
+    if "early" not in done and 15.5 <= h < 21.5:            # 11:30 am a 5:30 pm de Caracas
+        return "early", done
+    return None, done
 
 
 def main():
     log = load()
+    before = json.dumps([log.get("rows"), log.get("scans")], sort_keys=True)
     settle(log)
-    mode = (sys.argv[1:] or ["all"])[0]
+    mode = (sys.argv[1:] or ["auto"])[0]
     if mode != "settle":
         if not KEY:
             sys.exit("Falta ODDS_API_KEY")
-        scan(log, early=(mode == "early"))
-    save(log)
+        if mode == "auto":
+            mode, done = plan(log)
+            if mode:
+                spent = scan(log, early=(mode == "early"))
+                if mode == "evening" or spent:  # la temprana solo cuenta si había partidos (si no, no gastó)
+                    done[mode] = iso(NOW)
+            else:
+                print("Nada que buscar en esta hora (ya se buscó hoy o no es la ventana).")
+        else:
+            scan(log, early=(mode == "early"))
+    if json.dumps([log.get("rows"), log.get("scans")], sort_keys=True) != before:
+        save(log)
+    else:
+        print("Sin cambios: no se guarda nada.")
 
 
 if __name__ == "__main__":
