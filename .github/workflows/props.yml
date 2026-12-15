@@ -2,9 +2,10 @@ name: Props del Mapache
 
 on:
   schedule:
-    - cron: "40 22 * * *"   # 6:40 pm hora de Caracas: busca props NBA cerca del inicio (ya con noticias de lesiones y alineaciones)
-    - cron: "40 16 * * *"   # 12:40 pm hora de Caracas: solo si hay partidos antes de las 7 pm (fines de semana, feriados, Navidad)
-    - cron: "20 12 * * *"   # 8:20 am hora de Caracas: liquida los de anoche (no gasta creditos)
+    # Corre cada hora porque GitHub retrasa o salta las tareas programadas. props.py decide qué
+    # toca: liquidar (gratis), la revisión temprana (si hay juegos antes de las 7 pm de Caracas)
+    # y la búsqueda de la tarde (una vez al día, desde las 5:30 pm de Caracas).
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -30,7 +31,8 @@ jobs:
           PROP_MARKETS: ${{ vars.PROP_MARKETS }}
           PROP_MAX_EVENTS: ${{ vars.PROP_MAX_EVENTS }}
           PROP_MAX_PICKS: ${{ vars.PROP_MAX_PICKS || '2' }}
-        run: python props.py ${{ github.event.schedule == '20 12 * * *' && 'settle' || github.event.schedule == '40 16 * * *' && 'early' || '' }}
+          PROP_SKIP_DAYS: ${{ vars.PROP_SKIP_DAYS }}
+        run: python props.py
 
       - name: Guardar los datos
         run: |
