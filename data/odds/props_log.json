@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T09:50:52Z",
+ "generated": "2026-12-17T01:24:56Z",
  "rows": [
   {
    "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
@@ -117,14 +117,89 @@
     "under10": 6,
     "n10": 10
    }
+  },
+  {
+   "eid": "16f867fb5d297f5c60361395cdce6950|player_points|ziairewilliams|5.5|Over",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Minnesota Timberwolves",
+   "away": "Los Angeles Lakers",
+   "market": "player_points",
+   "player": "Ziaire Williams",
+   "line": 5.5,
+   "side": "Over",
+   "selection": "Ziaire Williams: Más de 5.5 puntos",
+   "book": "BetMGM",
+   "odds": 1.91,
+   "fair_p": 0.59684,
+   "edge": 0.07328,
+   "books": 6,
+   "fair_mean": 6.3,
+   "commence": "2026-12-17T02:41:00Z",
+   "issued": "2026-12-17T01:24:56Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 5 de sus últimos 10",
+    "Promedia 10.6 puntos en los últimos 5 (temporada 8.9)"
+   ],
+   "form": {
+    "season": 8.9,
+    "l5": 10.6,
+    "z": 0.78,
+    "min_l3": 21.3,
+    "min_season": 22.3,
+    "games": 22,
+    "over10": 5,
+    "under10": 5,
+    "n10": 10
+   }
+  },
+  {
+   "eid": "16f867fb5d297f5c60361395cdce6950|player_rebounds|quentingrimes|2.5|Under",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Minnesota Timberwolves",
+   "away": "Los Angeles Lakers",
+   "market": "player_rebounds",
+   "player": "Quentin Grimes",
+   "line": 2.5,
+   "side": "Under",
+   "selection": "Quentin Grimes: Menos de 2.5 rebotes",
+   "book": "BetMGM",
+   "odds": 2.0,
+   "fair_p": 0.52058,
+   "edge": 0.02058,
+   "books": 5,
+   "fair_mean": 2.4,
+   "commence": "2026-12-17T02:41:00Z",
+   "issued": "2026-12-17T01:24:56Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 6 de sus últimos 10"
+   ],
+   "form": {
+    "season": 3.0,
+    "l5": 2.8,
+    "z": -0.22,
+    "min_l3": 33.3,
+    "min_season": 29.1,
+    "games": 23,
+    "over10": 4,
+    "under10": 6,
+    "n10": 10
+   }
   }
  ],
  "settled_at": "2026-12-14T17:22:03Z",
- "remaining": null,
+ "remaining": "343",
  "scans": {
   "2026-12-15": {
    "evening": "2026-12-15T22:03:10Z"
   },
-  "2026-12-16": {}
+  "2026-12-16": {
+   "evening": "2026-12-17T01:24:56Z"
+  }
  }
 }

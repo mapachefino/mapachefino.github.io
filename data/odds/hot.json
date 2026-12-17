@@ -1,60 +1,6 @@
 {
- "date": "2026-12-15",
- "generated": "2026-12-15T22:03:10Z",
- "hot": [
-  {
-   "player": "Toumani Camara",
-   "home": "Portland Trail Blazers",
-   "away": "Denver Nuggets",
-   "commence": "2026-12-16T04:10:00Z",
-   "line": 13.5,
-   "season": 12.8,
-   "l5": 17.2,
-   "z": 1.65,
-   "min_l3": 35.3,
-   "min_season": 31.3,
-   "games": 25
-  }
- ],
- "cold": [
-  {
-   "player": "Julian Champagnie",
-   "home": "Cleveland Cavaliers",
-   "away": "San Antonio Spurs",
-   "commence": "2026-12-16T01:11:00Z",
-   "line": 10.5,
-   "season": 10.3,
-   "l5": 3.8,
-   "z": -2.11,
-   "min_l3": 30.7,
-   "min_season": 27.9,
-   "games": 27
-  },
-  {
-   "player": "Evan Mobley",
-   "home": "Cleveland Cavaliers",
-   "away": "San Antonio Spurs",
-   "commence": "2026-12-16T01:11:00Z",
-   "line": 14.5,
-   "season": 16.4,
-   "l5": 11.6,
-   "z": -1.59,
-   "min_l3": 31.3,
-   "min_season": 31.9,
-   "games": 14
-  },
-  {
-   "player": "Aaron Gordon",
-   "home": "Portland Trail Blazers",
-   "away": "Denver Nuggets",
-   "commence": "2026-12-16T04:10:00Z",
-   "line": 9.5,
-   "season": 10.1,
-   "l5": 6.4,
-   "z": -1.5,
-   "min_l3": 25.0,
-   "min_season": 28.2,
-   "games": 22
-  }
- ]
+ "date": "2026-12-16",
+ "generated": "2026-12-17T01:24:56Z",
+ "hot": [],
+ "cold": []
 }
