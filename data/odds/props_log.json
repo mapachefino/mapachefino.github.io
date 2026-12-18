@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T06:35:04Z",
+ "generated": "2026-12-18T22:47:11Z",
  "rows": [
   {
    "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
@@ -264,10 +264,86 @@
     "under10": 6,
     "n10": 10
    }
+  },
+  {
+   "eid": "a62f407f6e1208dcff81d624346911e9|player_points|kenrichwilliams|7.5|Over",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Charlotte Hornets",
+   "away": "Oklahoma City Thunder",
+   "market": "player_points",
+   "player": "Kenrich Williams",
+   "line": 7.5,
+   "side": "Over",
+   "selection": "Kenrich Williams: Más de 7.5 puntos",
+   "book": "BetRivers",
+   "odds": 1.79,
+   "fair_p": 0.60405,
+   "edge": 0.04539,
+   "books": 6,
+   "fair_mean": 8.5,
+   "commence": "2026-12-19T00:10:00Z",
+   "issued": "2026-12-18T22:47:11Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 8 de sus últimos 10",
+    "Promedia 7.8 puntos en los últimos 5 (temporada 8.3)",
+    "Viene jugando más minutos (26 vs 22.4)"
+   ],
+   "form": {
+    "season": 8.3,
+    "l5": 7.8,
+    "z": -0.31,
+    "min_l3": 26.0,
+    "min_season": 22.4,
+    "games": 26,
+    "over10": 8,
+    "under10": 2,
+    "n10": 10
+   }
+  },
+  {
+   "eid": "a62f407f6e1208dcff81d624346911e9|player_points|bennettstirtz|6.5|Over",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Charlotte Hornets",
+   "away": "Oklahoma City Thunder",
+   "market": "player_points",
+   "player": "Bennett Stirtz",
+   "line": 6.5,
+   "side": "Over",
+   "selection": "Bennett Stirtz: Más de 6.5 puntos",
+   "book": "BetMGM",
+   "odds": 1.74,
+   "fair_p": 0.61825,
+   "edge": 0.04354,
+   "books": 6,
+   "fair_mean": 7.6,
+   "commence": "2026-12-19T00:10:00Z",
+   "issued": "2026-12-18T22:47:11Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 5 de sus últimos 10",
+    "Promedia 11 puntos en los últimos 5 (temporada 8.7)",
+    "Viene jugando más minutos (23.7 vs 19.8)"
+   ],
+   "form": {
+    "season": 8.7,
+    "l5": 11.0,
+    "z": 0.92,
+    "min_l3": 23.7,
+    "min_season": 19.8,
+    "games": 26,
+    "over10": 5,
+    "under10": 5,
+    "n10": 10
+   }
   }
  ],
  "settled_at": "2026-12-14T17:22:03Z",
- "remaining": null,
+ "remaining": "311",
  "scans": {
   "2026-12-15": {
    "evening": "2026-12-15T22:03:10Z"
@@ -278,6 +354,8 @@
   "2026-12-17": {
    "evening": "2026-12-18T00:34:59Z"
   },
-  "2026-12-18": {}
+  "2026-12-18": {
+   "evening": "2026-12-18T22:47:11Z"
+  }
  }
 }
