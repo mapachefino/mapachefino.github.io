@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T08:27:25Z",
+ "generated": "2026-12-18T00:34:59Z",
  "rows": [
   {
    "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
@@ -190,10 +190,84 @@
     "under10": 6,
     "n10": 10
    }
+  },
+  {
+   "eid": "1dd29cca19d34e7c3ce46c2f17be593f|player_points|dysondaniels|10.5|Over",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Denver Nuggets",
+   "away": "Atlanta Hawks",
+   "market": "player_points",
+   "player": "Dyson Daniels",
+   "line": 10.5,
+   "side": "Over",
+   "selection": "Dyson Daniels: Más de 10.5 puntos",
+   "book": "BetRivers",
+   "odds": 1.85,
+   "fair_p": 0.57927,
+   "edge": 0.03873,
+   "books": 6,
+   "fair_mean": 11.4,
+   "commence": "2026-12-18T02:10:00Z",
+   "issued": "2026-12-18T00:34:59Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 5 de sus últimos 10",
+    "Promedia 10.6 puntos en los últimos 5 (temporada 9.4)"
+   ],
+   "form": {
+    "season": 9.4,
+    "l5": 10.6,
+    "z": 0.55,
+    "min_l3": 31.0,
+    "min_season": 32.2,
+    "games": 25,
+    "over10": 5,
+    "under10": 5,
+    "n10": 10
+   }
+  },
+  {
+   "eid": "1dd29cca19d34e7c3ce46c2f17be593f|player_points|coreykispert|10.5|Under",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Denver Nuggets",
+   "away": "Atlanta Hawks",
+   "market": "player_points",
+   "player": "Corey Kispert",
+   "line": 10.5,
+   "side": "Under",
+   "selection": "Corey Kispert: Menos de 10.5 puntos",
+   "book": "DraftKings",
+   "odds": 1.8,
+   "fair_p": 0.59338,
+   "edge": 0.03782,
+   "books": 6,
+   "fair_mean": 9.6,
+   "commence": "2026-12-18T02:10:00Z",
+   "issued": "2026-12-18T00:34:59Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 6 de sus últimos 10",
+    "Promedia 10.2 puntos en los últimos 5 (temporada 9.1)"
+   ],
+   "form": {
+    "season": 9.1,
+    "l5": 10.2,
+    "z": 0.56,
+    "min_l3": 21.0,
+    "min_season": 14.9,
+    "games": 18,
+    "over10": 4,
+    "under10": 6,
+    "n10": 10
+   }
   }
  ],
  "settled_at": "2026-12-14T17:22:03Z",
- "remaining": null,
+ "remaining": "329",
  "scans": {
   "2026-12-15": {
    "evening": "2026-12-15T22:03:10Z"
@@ -201,6 +275,8 @@
   "2026-12-16": {
    "evening": "2026-12-17T01:24:56Z"
   },
-  "2026-12-17": {}
+  "2026-12-17": {
+   "evening": "2026-12-18T00:34:59Z"
+  }
  }
 }
