@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T06:19:22Z",
+ "generated": "2026-12-20T18:22:00Z",
  "rows": [
   {
    "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
@@ -413,10 +413,85 @@
     "under10": 4,
     "n10": 10
    }
+  },
+  {
+   "eid": "f8ac339a665eda5683d45e0493363148|player_points|osoighodaro|5.5|Under",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Memphis Grizzlies",
+   "away": "Phoenix Suns",
+   "market": "player_points",
+   "player": "Oso Ighodaro",
+   "line": 5.5,
+   "side": "Under",
+   "selection": "Oso Ighodaro: Menos de 5.5 puntos",
+   "book": "FanDuel",
+   "odds": 1.74,
+   "fair_p": 0.62276,
+   "edge": 0.04805,
+   "books": 6,
+   "fair_mean": 4.6,
+   "commence": "2026-12-20T21:10:00Z",
+   "issued": "2026-12-20T18:22:00Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 8 de sus últimos 10",
+    "Promedia 3 puntos en los últimos 5 (temporada 5.6)",
+    "Jugador frío 🧊"
+   ],
+   "form": {
+    "season": 5.6,
+    "l5": 3.0,
+    "z": -1.78,
+    "min_l3": 20.7,
+    "min_season": 22.7,
+    "games": 25,
+    "over10": 2,
+    "under10": 8,
+    "n10": 10
+   }
+  },
+  {
+   "eid": "f8ac339a665eda5683d45e0493363148|player_points|ryandunn|6.5|Under",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Memphis Grizzlies",
+   "away": "Phoenix Suns",
+   "market": "player_points",
+   "player": "Ryan Dunn",
+   "line": 6.5,
+   "side": "Under",
+   "selection": "Ryan Dunn: Menos de 6.5 puntos",
+   "book": "FanDuel",
+   "odds": 1.77,
+   "fair_p": 0.60944,
+   "edge": 0.04446,
+   "books": 6,
+   "fair_mean": 5.7,
+   "commence": "2026-12-20T21:10:00Z",
+   "issued": "2026-12-20T18:22:00Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 8 de sus últimos 10",
+    "Promedia 3.2 puntos en los últimos 5 (temporada 4.1)"
+   ],
+   "form": {
+    "season": 4.1,
+    "l5": 3.2,
+    "z": -0.65,
+    "min_l3": 21.3,
+    "min_season": 16.0,
+    "games": 27,
+    "over10": 2,
+    "under10": 8,
+    "n10": 10
+   }
   }
  ],
  "settled_at": "2026-12-14T17:22:03Z",
- "remaining": null,
+ "remaining": "269",
  "scans": {
   "2026-12-15": {
    "evening": "2026-12-15T22:03:10Z"
@@ -433,6 +508,8 @@
   "2026-12-19": {
    "evening": "2026-12-19T22:08:20Z"
   },
-  "2026-12-20": {}
+  "2026-12-20": {
+   "early": "2026-12-20T18:22:00Z"
+  }
  }
 }
