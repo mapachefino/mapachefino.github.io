@@ -12,7 +12,9 @@
   "a62f407f6e1208dcff81d624346911e9|player_points|bennettstirtz|6.5|Over": 26,
   "a62f407f6e1208dcff81d624346911e9|player_points|kenrichwilliams|7.5|Over": 27,
   "8da3d43eeaf0f9bfd42607bad6dd5899|player_points|derrickjones|8.5|Under": 31,
-  "8da3d43eeaf0f9bfd42607bad6dd5899|player_points|nikolajokic|26.5|Under": 32
+  "8da3d43eeaf0f9bfd42607bad6dd5899|player_points|nikolajokic|26.5|Under": 32,
+  "f8ac339a665eda5683d45e0493363148|player_points|osoighodaro|5.5|Under": 36,
+  "f8ac339a665eda5683d45e0493363148|player_points|ryandunn|6.5|Under": 37
  },
  "results": [
   "d046e964a12354295244efb4fedeff55|Washington Wizards",
@@ -29,5 +31,5 @@
   "8da3d43eeaf0f9bfd42607bad6dd5899|player_points|derrickjones|8.5|Under",
   "8da3d43eeaf0f9bfd42607bad6dd5899|player_points|nikolajokic|26.5|Under"
  ],
- "hot_date": "2026-12-19"
+ "hot_date": "2026-12-20"
 }
