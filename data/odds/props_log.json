@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T01:25:04Z",
+ "generated": "2026-12-22T08:53:22Z",
  "rows": [
   {
    "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
@@ -508,7 +508,7 @@
    "fair_mean": 7.7,
    "commence": "2026-12-22T03:10:00Z",
    "issued": "2026-12-22T01:25:04Z",
-   "result": null,
+   "result": "V",
    "actual": null,
    "reasons": [
     "Cumplió 6 de sus últimos 10",
@@ -545,8 +545,8 @@
    "fair_mean": 6.5,
    "commence": "2026-12-22T03:10:00Z",
    "issued": "2026-12-22T01:25:04Z",
-   "result": null,
-   "actual": null,
+   "result": "L",
+   "actual": 9.0,
    "reasons": [
     "Cumplió 5 de sus últimos 10"
    ],
@@ -564,7 +564,7 @@
   }
  ],
  "settled_at": "2026-12-14T17:22:03Z",
- "remaining": "251",
+ "remaining": null,
  "scans": {
   "2026-12-15": {
    "evening": "2026-12-15T22:03:10Z"
@@ -587,6 +587,7 @@
   },
   "2026-12-21": {
    "evening": "2026-12-22T01:25:04Z"
-  }
+  },
+  "2026-12-22": {}
  }
 }
