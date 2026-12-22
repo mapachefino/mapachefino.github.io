@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T08:53:05Z",
+ "generated": "2026-12-22T01:25:04Z",
  "rows": [
   {
    "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
@@ -488,10 +488,83 @@
     "under10": 8,
     "n10": 10
    }
+  },
+  {
+   "eid": "483be8704eeb3002663fd426b539bc84|player_points|tjmcconnell|6.5|Over",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Los Angeles Lakers",
+   "away": "Indiana Pacers",
+   "market": "player_points",
+   "player": "T.J. McConnell",
+   "line": 6.5,
+   "side": "Over",
+   "selection": "T.J. McConnell: Más de 6.5 puntos",
+   "book": "BetMGM",
+   "odds": 1.74,
+   "fair_p": 0.63268,
+   "edge": 0.05797,
+   "books": 5,
+   "fair_mean": 7.7,
+   "commence": "2026-12-22T03:10:00Z",
+   "issued": "2026-12-22T01:25:04Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 6 de sus últimos 10",
+    "Promedia 7.8 puntos en los últimos 5 (temporada 7.7)"
+   ],
+   "form": {
+    "season": 7.7,
+    "l5": 7.8,
+    "z": 0.08,
+    "min_l3": 16.0,
+    "min_season": 14.9,
+    "games": 15,
+    "over10": 6,
+    "under10": 4,
+    "n10": 10
+   }
+  },
+  {
+   "eid": "483be8704eeb3002663fd426b539bc84|player_points|jakelaravia|7.5|Under",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Los Angeles Lakers",
+   "away": "Indiana Pacers",
+   "market": "player_points",
+   "player": "Jake LaRavia",
+   "line": 7.5,
+   "side": "Under",
+   "selection": "Jake LaRavia: Menos de 7.5 puntos",
+   "book": "BetMGM",
+   "odds": 1.74,
+   "fair_p": 0.62109,
+   "edge": 0.04638,
+   "books": 6,
+   "fair_mean": 6.5,
+   "commence": "2026-12-22T03:10:00Z",
+   "issued": "2026-12-22T01:25:04Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 5 de sus últimos 10"
+   ],
+   "form": {
+    "season": 7.0,
+    "l5": 9.4,
+    "z": 1.3,
+    "min_l3": 33.0,
+    "min_season": 26.6,
+    "games": 27,
+    "over10": 5,
+    "under10": 5,
+    "n10": 10
+   }
   }
  ],
  "settled_at": "2026-12-14T17:22:03Z",
- "remaining": null,
+ "remaining": "251",
  "scans": {
   "2026-12-15": {
    "evening": "2026-12-15T22:03:10Z"
@@ -512,6 +585,8 @@
    "early": "2026-12-20T18:22:00Z",
    "evening": "2026-12-20T22:23:30Z"
   },
-  "2026-12-21": {}
+  "2026-12-21": {
+   "evening": "2026-12-22T01:25:04Z"
+  }
  }
 }
