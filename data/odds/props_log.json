@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T08:53:22Z",
+ "generated": "2026-12-22T21:57:27Z",
  "rows": [
   {
    "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
@@ -561,10 +561,85 @@
     "under10": 5,
     "n10": 10
    }
+  },
+  {
+   "eid": "e7cb4b3b5396a6dc9d3a7a3507fde0c9|player_points|johncollins|11.5|Over",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Oklahoma City Thunder",
+   "away": "Detroit Pistons",
+   "market": "player_points",
+   "player": "John Collins",
+   "line": 11.5,
+   "side": "Over",
+   "selection": "John Collins: Más de 11.5 puntos",
+   "book": "DraftKings",
+   "odds": 1.83,
+   "fair_p": 0.59393,
+   "edge": 0.04748,
+   "books": 5,
+   "fair_mean": 12.6,
+   "commence": "2026-12-23T01:10:00Z",
+   "issued": "2026-12-22T21:57:27Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 7 de sus últimos 10",
+    "Promedia 14.2 puntos en los últimos 5 (temporada 12.5)",
+    "Viene jugando más minutos (30 vs 26.1)"
+   ],
+   "form": {
+    "season": 12.5,
+    "l5": 14.2,
+    "z": 0.52,
+    "min_l3": 30.0,
+    "min_season": 26.1,
+    "games": 28,
+    "over10": 7,
+    "under10": 3,
+    "n10": 10
+   }
+  },
+  {
+   "eid": "d21907eacb8c50d2d52ce084bc76c9e6|player_points|anthonydavis|23.5|Under",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Washington Wizards",
+   "away": "Toronto Raptors",
+   "market": "player_points",
+   "player": "Anthony Davis",
+   "line": 23.5,
+   "side": "Under",
+   "selection": "Anthony Davis: Menos de 23.5 puntos",
+   "book": "BetRivers",
+   "odds": 1.94,
+   "fair_p": 0.55322,
+   "edge": 0.03776,
+   "books": 5,
+   "fair_mean": 22.7,
+   "commence": "2026-12-23T00:10:00Z",
+   "issued": "2026-12-22T21:57:27Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 6 de sus últimos 10",
+    "Promedia 21.2 puntos en los últimos 5 (temporada 24.7)"
+   ],
+   "form": {
+    "season": 24.7,
+    "l5": 21.2,
+    "z": -0.95,
+    "min_l3": 35.3,
+    "min_season": 34.7,
+    "games": 25,
+    "over10": 4,
+    "under10": 6,
+    "n10": 10
+   }
   }
  ],
  "settled_at": "2026-12-14T17:22:03Z",
- "remaining": null,
+ "remaining": "235",
  "scans": {
   "2026-12-15": {
    "evening": "2026-12-15T22:03:10Z"
@@ -588,6 +663,8 @@
   "2026-12-21": {
    "evening": "2026-12-22T01:25:04Z"
   },
-  "2026-12-22": {}
+  "2026-12-22": {
+   "evening": "2026-12-22T21:57:27Z"
+  }
  }
 }
