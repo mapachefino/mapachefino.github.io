@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T10:22:13Z",
+ "generated": "2026-12-24T22:53:58Z",
  "rows": [
   {
    "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
@@ -709,10 +709,86 @@
     "under10": 4,
     "n10": 10
    }
+  },
+  {
+   "eid": "2b7218aa25cf98318a40e6f2469a5c5d|player_points|isaiahhartenstein|8.5|Over",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Minnesota Timberwolves",
+   "away": "Oklahoma City Thunder",
+   "market": "player_points",
+   "player": "Isaiah Hartenstein",
+   "line": 8.5,
+   "side": "Over",
+   "selection": "Isaiah Hartenstein: Más de 8.5 puntos",
+   "book": "DraftKings",
+   "odds": 1.93,
+   "fair_p": 0.55498,
+   "edge": 0.03684,
+   "books": 5,
+   "fair_mean": 9.0,
+   "commence": "2026-12-26T01:00:00Z",
+   "issued": "2026-12-24T22:53:58Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 5 de sus últimos 10",
+    "Promedia 12.6 puntos en los últimos 5 (temporada 8.6)",
+    "Viene jugando más minutos (32 vs 27.2)",
+    "Jugador caliente 🔥"
+   ],
+   "form": {
+    "season": 8.6,
+    "l5": 12.6,
+    "z": 1.57,
+    "min_l3": 32.0,
+    "min_season": 27.2,
+    "games": 28,
+    "over10": 5,
+    "under10": 5,
+    "n10": 10
+   }
+  },
+  {
+   "eid": "d60e7fc0690e4dff121a086395e24de4|player_points|bamadebayo|17.5|Over",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Boston Celtics",
+   "away": "Miami Heat",
+   "market": "player_points",
+   "player": "Bam Adebayo",
+   "line": 17.5,
+   "side": "Over",
+   "selection": "Bam Adebayo: Más de 17.5 puntos",
+   "book": "FanDuel",
+   "odds": 1.93,
+   "fair_p": 0.5512,
+   "edge": 0.03306,
+   "books": 6,
+   "fair_mean": 18.2,
+   "commence": "2026-12-25T19:30:00Z",
+   "issued": "2026-12-24T22:53:58Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 8 de sus últimos 10",
+    "Promedia 21.2 puntos en los últimos 5 (temporada 19.5)"
+   ],
+   "form": {
+    "season": 19.5,
+    "l5": 21.2,
+    "z": 0.43,
+    "min_l3": 32.7,
+    "min_season": 33.3,
+    "games": 30,
+    "over10": 8,
+    "under10": 2,
+    "n10": 10
+   }
   }
  ],
  "settled_at": "2026-12-14T17:22:03Z",
- "remaining": null,
+ "remaining": "199",
  "scans": {
   "2026-12-17": {
    "evening": "2026-12-18T00:34:59Z"
@@ -736,6 +812,8 @@
   "2026-12-23": {
    "evening": "2026-12-23T21:58:29Z"
   },
-  "2026-12-24": {}
+  "2026-12-24": {
+   "evening": "2026-12-24T22:53:58Z"
+  }
  }
 }
