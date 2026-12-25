@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T10:30:25Z",
+ "generated": "2026-12-25T17:45:33Z",
  "rows": [
   {
    "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
@@ -785,10 +785,83 @@
     "under10": 2,
     "n10": 10
    }
+  },
+  {
+   "eid": "dfd908bad3a3bfcae9e08bf128273b18|player_points|walkerkessler|11.5|Over",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Los Angeles Lakers",
+   "away": "Philadelphia 76ers",
+   "market": "player_points",
+   "player": "Walker Kessler",
+   "line": 11.5,
+   "side": "Over",
+   "selection": "Walker Kessler: Más de 11.5 puntos",
+   "book": "BetRivers",
+   "odds": 1.77,
+   "fair_p": 0.59653,
+   "edge": 0.03156,
+   "books": 6,
+   "fair_mean": 12.6,
+   "commence": "2026-12-25T22:00:00Z",
+   "issued": "2026-12-25T17:45:33Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 4 de sus últimos 10"
+   ],
+   "form": {
+    "season": 12.4,
+    "l5": 10.6,
+    "z": -0.84,
+    "min_l3": 31.3,
+    "min_season": 31.8,
+    "games": 29,
+    "over10": 4,
+    "under10": 6,
+    "n10": 10
+   }
+  },
+  {
+   "eid": "d60e7fc0690e4dff121a086395e24de4|player_rebounds|paytonpritchard|2.5|Under",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Boston Celtics",
+   "away": "Miami Heat",
+   "market": "player_rebounds",
+   "player": "Payton Pritchard",
+   "line": 2.5,
+   "side": "Under",
+   "selection": "Payton Pritchard: Menos de 2.5 rebotes",
+   "book": "BetRivers",
+   "odds": 2.05,
+   "fair_p": 0.51721,
+   "edge": 0.0294,
+   "books": 5,
+   "fair_mean": 2.4,
+   "commence": "2026-12-25T19:30:00Z",
+   "issued": "2026-12-25T17:45:33Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 7 de sus últimos 10",
+    "Promedia 2.2 rebotes en los últimos 5 (temporada 2.8)"
+   ],
+   "form": {
+    "season": 2.8,
+    "l5": 2.2,
+    "z": -0.71,
+    "min_l3": 30.7,
+    "min_season": 28.5,
+    "games": 28,
+    "over10": 3,
+    "under10": 7,
+    "n10": 10
+   }
   }
  ],
  "settled_at": "2026-12-14T17:22:03Z",
- "remaining": null,
+ "remaining": "190",
  "scans": {
   "2026-12-18": {
    "evening": "2026-12-18T22:47:11Z"
@@ -812,6 +885,8 @@
   "2026-12-24": {
    "evening": "2026-12-24T22:53:58Z"
   },
-  "2026-12-25": {}
+  "2026-12-25": {
+   "early": "2026-12-25T17:45:33Z"
+  }
  }
 }

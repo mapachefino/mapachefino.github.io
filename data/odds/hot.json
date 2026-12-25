@@ -1,26 +1,13 @@
 {
- "date": "2026-12-24",
- "generated": "2026-12-24T22:53:58Z",
+ "date": "2026-12-25",
+ "generated": "2026-12-25T17:45:33Z",
  "hot": [
-  {
-   "player": "Mikal Bridges",
-   "home": "New York Knicks",
-   "away": "San Antonio Spurs",
-   "commence": "2026-12-25T17:00:00Z",
-   "line": 13.5,
-   "season": 11.8,
-   "l5": 18.8,
-   "z": 2.13,
-   "min_l3": 37.0,
-   "min_season": 30.2,
-   "games": 30
-  },
   {
    "player": "Jayson Tatum",
    "home": "Boston Celtics",
    "away": "Miami Heat",
    "commence": "2026-12-25T19:30:00Z",
-   "line": 27.5,
+   "line": 28.5,
    "season": 27.2,
    "l5": 33.6,
    "z": 1.9,
@@ -29,46 +16,33 @@
    "games": 28
   },
   {
-   "player": "LaMelo Ball",
-   "home": "Minnesota Timberwolves",
-   "away": "Oklahoma City Thunder",
-   "commence": "2026-12-26T01:00:00Z",
-   "line": 22.5,
-   "season": 19.1,
-   "l5": 25.8,
-   "z": 1.89,
-   "min_l3": 32.7,
-   "min_season": 29.5,
-   "games": 24
-  },
-  {
-   "player": "Jared McCain",
-   "home": "Minnesota Timberwolves",
-   "away": "Oklahoma City Thunder",
-   "commence": "2026-12-26T01:00:00Z",
-   "line": 15.5,
-   "season": 15.5,
-   "l5": 20.2,
-   "z": 1.77,
-   "min_l3": 31.7,
-   "min_season": 28.9,
-   "games": 30
-  },
-  {
-   "player": "Aday Mara",
-   "home": "Minnesota Timberwolves",
-   "away": "Oklahoma City Thunder",
-   "commence": "2026-12-26T01:00:00Z",
-   "line": 12.5,
-   "season": 11.7,
-   "l5": 16.0,
-   "z": 1.68,
-   "min_l3": 28.7,
-   "min_season": 24.3,
-   "games": 25
+   "player": "Derrick White",
+   "home": "Boston Celtics",
+   "away": "Miami Heat",
+   "commence": "2026-12-25T19:30:00Z",
+   "line": 14.5,
+   "season": 13.8,
+   "l5": 17.4,
+   "z": 1.59,
+   "min_l3": 33.7,
+   "min_season": 30.8,
+   "games": 29
   }
  ],
  "cold": [
+  {
+   "player": "VJ Edgecombe",
+   "home": "Los Angeles Lakers",
+   "away": "Philadelphia 76ers",
+   "commence": "2026-12-25T22:00:00Z",
+   "line": 12.5,
+   "season": 13.0,
+   "l5": 9.2,
+   "z": -1.7,
+   "min_l3": 35.3,
+   "min_season": 34.2,
+   "games": 29
+  },
   {
    "player": "Jaylen Brown",
    "home": "Los Angeles Lakers",
