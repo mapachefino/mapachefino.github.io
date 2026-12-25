@@ -22,7 +22,9 @@
   "338167cb668384462a7a143b13009b8f|player_points|wendellcarter|10.5|Over": 52,
   "69f628aec5d6e8c8d01f3ed078188c6e|player_points|robertwilliams|4.5|Over": 53,
   "2b7218aa25cf98318a40e6f2469a5c5d|player_points|isaiahhartenstein|8.5|Over": 57,
-  "d60e7fc0690e4dff121a086395e24de4|player_points|bamadebayo|17.5|Over": 58
+  "d60e7fc0690e4dff121a086395e24de4|player_points|bamadebayo|17.5|Over": 58,
+  "d60e7fc0690e4dff121a086395e24de4|player_rebounds|paytonpritchard|2.5|Under": 60,
+  "dfd908bad3a3bfcae9e08bf128273b18|player_points|walkerkessler|11.5|Over": 61
  },
  "results": [
   "d046e964a12354295244efb4fedeff55|Washington Wizards",
@@ -47,6 +49,6 @@
   "338167cb668384462a7a143b13009b8f|player_points|wendellcarter|10.5|Over",
   "69f628aec5d6e8c8d01f3ed078188c6e|player_points|robertwilliams|4.5|Over"
  ],
- "hot_date": "2026-12-24",
+ "hot_date": "2026-12-25",
  "weekly": "2026-W52"
 }
