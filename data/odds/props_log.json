@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T22:53:58Z",
+ "generated": "2026-12-25T03:06:25Z",
  "rows": [
   {
    "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
@@ -788,11 +788,8 @@
   }
  ],
  "settled_at": "2026-12-14T17:22:03Z",
- "remaining": "199",
+ "remaining": null,
  "scans": {
-  "2026-12-17": {
-   "evening": "2026-12-18T00:34:59Z"
-  },
   "2026-12-18": {
    "evening": "2026-12-18T22:47:11Z"
   },
