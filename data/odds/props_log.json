@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T09:57:31Z",
+ "generated": "2026-12-26T16:24:51Z",
  "rows": [
   {
    "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
@@ -858,10 +858,85 @@
     "under10": 7,
     "n10": 10
    }
+  },
+  {
+   "eid": "de67d90d643a0a3e7b6c41da95a1a0a5|player_points|sidycissoko|6.5|Under",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Washington Wizards",
+   "away": "Portland Trail Blazers",
+   "market": "player_points",
+   "player": "Sidy Cissoko",
+   "line": 6.5,
+   "side": "Under",
+   "selection": "Sidy Cissoko: Menos de 6.5 puntos",
+   "book": "BetMGM",
+   "odds": 1.71,
+   "fair_p": 0.62088,
+   "edge": 0.03608,
+   "books": 6,
+   "fair_mean": 5.6,
+   "commence": "2026-12-26T18:10:00Z",
+   "issued": "2026-12-26T16:24:51Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 6 de sus últimos 10",
+    "Promedia 6.2 puntos en los últimos 5 (temporada 7.6)",
+    "Viene jugando menos minutos (21.7 vs 25.3)"
+   ],
+   "form": {
+    "season": 7.6,
+    "l5": 6.2,
+    "z": -0.58,
+    "min_l3": 21.7,
+    "min_season": 25.3,
+    "games": 30,
+    "over10": 4,
+    "under10": 6,
+    "n10": 10
+   }
+  },
+  {
+   "eid": "6d44f442ccd625d5aa74066003030039|player_points|ivicazubac|13.5|Under",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Utah Jazz",
+   "away": "Indiana Pacers",
+   "market": "player_points",
+   "player": "Ivica Zubac",
+   "line": 13.5,
+   "side": "Under",
+   "selection": "Ivica Zubac: Menos de 13.5 puntos",
+   "book": "BetMGM",
+   "odds": 1.87,
+   "fair_p": 0.56648,
+   "edge": 0.03172,
+   "books": 6,
+   "fair_mean": 12.7,
+   "commence": "2026-12-26T22:10:00Z",
+   "issued": "2026-12-26T16:24:51Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 5 de sus últimos 10",
+    "Promedia 12 puntos en los últimos 5 (temporada 11.9)"
+   ],
+   "form": {
+    "season": 11.9,
+    "l5": 12.0,
+    "z": 0.04,
+    "min_l3": 27.0,
+    "min_season": 26.0,
+    "games": 25,
+    "over10": 5,
+    "under10": 5,
+    "n10": 10
+   }
   }
  ],
  "settled_at": "2026-12-14T17:22:03Z",
- "remaining": null,
+ "remaining": "172",
  "scans": {
   "2026-12-19": {
    "evening": "2026-12-19T22:08:20Z"
@@ -886,6 +961,8 @@
    "early": "2026-12-25T17:45:33Z",
    "evening": "2026-12-25T22:54:17Z"
   },
-  "2026-12-26": {}
+  "2026-12-26": {
+   "early": "2026-12-26T16:24:51Z"
+  }
  }
 }

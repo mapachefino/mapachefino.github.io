@@ -1,73 +1,72 @@
 {
- "date": "2026-12-25",
- "generated": "2026-12-25T17:45:33Z",
+ "date": "2026-12-26",
+ "generated": "2026-12-26T16:24:51Z",
  "hot": [
   {
-   "player": "Jayson Tatum",
-   "home": "Boston Celtics",
-   "away": "Miami Heat",
-   "commence": "2026-12-25T19:30:00Z",
-   "line": 28.5,
-   "season": 27.2,
-   "l5": 33.6,
-   "z": 1.9,
-   "min_l3": 35.7,
-   "min_season": 35.4,
-   "games": 28
+   "player": "Kingston Flemings",
+   "home": "Atlanta Hawks",
+   "away": "Charlotte Hornets",
+   "commence": "2026-12-26T20:40:00Z",
+   "line": 11.5,
+   "season": 8.8,
+   "l5": 14.8,
+   "z": 2.15,
+   "min_l3": 31.7,
+   "min_season": 25.8,
+   "games": 25
   },
   {
-   "player": "Derrick White",
-   "home": "Boston Celtics",
-   "away": "Miami Heat",
-   "commence": "2026-12-25T19:30:00Z",
+   "player": "Aaron Nesmith",
+   "home": "Utah Jazz",
+   "away": "Indiana Pacers",
+   "commence": "2026-12-26T22:10:00Z",
+   "line": 15.5,
+   "season": 13.5,
+   "l5": 19.6,
+   "z": 1.93,
+   "min_l3": 30.0,
+   "min_season": 28.8,
+   "games": 27
+  },
+  {
+   "player": "Toumani Camara",
+   "home": "Washington Wizards",
+   "away": "Portland Trail Blazers",
+   "commence": "2026-12-26T18:10:00Z",
+   "line": 13.5,
+   "season": 13.7,
+   "l5": 18.4,
+   "z": 1.69,
+   "min_l3": 37.0,
+   "min_season": 32.2,
+   "games": 30
+  },
+  {
+   "player": "Obi Toppin",
+   "home": "Utah Jazz",
+   "away": "Indiana Pacers",
+   "commence": "2026-12-26T22:10:00Z",
+   "line": 11.5,
+   "season": 11.8,
+   "l5": 15.4,
+   "z": 1.66,
+   "min_l3": 20.0,
+   "min_season": 20.3,
+   "games": 27
+  },
+  {
+   "player": "Ace Bailey",
+   "home": "Utah Jazz",
+   "away": "Indiana Pacers",
+   "commence": "2026-12-26T22:10:00Z",
    "line": 14.5,
-   "season": 13.8,
-   "l5": 17.4,
-   "z": 1.59,
-   "min_l3": 33.7,
-   "min_season": 30.8,
-   "games": 29
+   "season": 14.8,
+   "l5": 19.0,
+   "z": 1.57,
+   "min_l3": 31.7,
+   "min_season": 30.7,
+   "games": 31
   }
  ],
- "cold": [
-  {
-   "player": "VJ Edgecombe",
-   "home": "Los Angeles Lakers",
-   "away": "Philadelphia 76ers",
-   "commence": "2026-12-25T22:00:00Z",
-   "line": 12.5,
-   "season": 13.0,
-   "l5": 9.2,
-   "z": -1.7,
-   "min_l3": 35.3,
-   "min_season": 34.2,
-   "games": 29
-  },
-  {
-   "player": "Jaylen Brown",
-   "home": "Los Angeles Lakers",
-   "away": "Philadelphia 76ers",
-   "commence": "2026-12-25T22:00:00Z",
-   "line": 22.5,
-   "season": 20.7,
-   "l5": 15.4,
-   "z": -1.64,
-   "min_l3": 29.3,
-   "min_season": 32.6,
-   "games": 19
-  },
-  {
-   "player": "Davion Mitchell",
-   "home": "Boston Celtics",
-   "away": "Miami Heat",
-   "commence": "2026-12-25T19:30:00Z",
-   "line": 12.5,
-   "season": 15.3,
-   "l5": 12.2,
-   "z": -1.61,
-   "min_l3": 32.3,
-   "min_season": 35.1,
-   "games": 29
-  }
- ]
+ "cold": []
 }
