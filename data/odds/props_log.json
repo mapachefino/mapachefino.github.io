@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T02:59:54Z",
+ "generated": "2026-12-26T09:57:31Z",
  "rows": [
   {
    "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
@@ -729,8 +729,8 @@
    "fair_mean": 9.0,
    "commence": "2026-12-26T01:00:00Z",
    "issued": "2026-12-24T22:53:58Z",
-   "result": null,
-   "actual": null,
+   "result": "L",
+   "actual": 8.0,
    "reasons": [
     "Cumplió 5 de sus últimos 10",
     "Promedia 12.6 puntos en los últimos 5 (temporada 8.6)",
@@ -885,6 +885,7 @@
   "2026-12-25": {
    "early": "2026-12-25T17:45:33Z",
    "evening": "2026-12-25T22:54:17Z"
-  }
+  },
+  "2026-12-26": {}
  }
 }
