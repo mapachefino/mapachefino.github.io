@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T07:14:30Z",
+ "generated": "2026-12-27T19:46:19Z",
  "rows": [
   {
    "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
@@ -933,10 +933,85 @@
     "under10": 5,
     "n10": 10
    }
+  },
+  {
+   "eid": "1d08c42d1c7e9e05aa7999caa59e843d|player_points|marcussmart|6.5|Over",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Houston Rockets",
+   "away": "Oklahoma City Thunder",
+   "market": "player_points",
+   "player": "Marcus Smart",
+   "line": 6.5,
+   "side": "Over",
+   "selection": "Marcus Smart: Más de 6.5 puntos",
+   "book": "DraftKings",
+   "odds": 1.86,
+   "fair_p": 0.58425,
+   "edge": 0.04661,
+   "books": 5,
+   "fair_mean": 7.3,
+   "commence": "2026-12-27T20:40:00Z",
+   "issued": "2026-12-27T19:46:19Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 6 de sus últimos 10",
+    "Promedia 11.6 puntos en los últimos 5 (temporada 7.6)",
+    "Jugador caliente 🔥"
+   ],
+   "form": {
+    "season": 7.6,
+    "l5": 11.6,
+    "z": 1.59,
+    "min_l3": 24.3,
+    "min_season": 22.6,
+    "games": 24,
+    "over10": 6,
+    "under10": 4,
+    "n10": 10
+   }
+  },
+  {
+   "eid": "1d08c42d1c7e9e05aa7999caa59e843d|player_points|fredvanvleet|12.5|Under",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Houston Rockets",
+   "away": "Oklahoma City Thunder",
+   "market": "player_points",
+   "player": "Fred VanVleet",
+   "line": 12.5,
+   "side": "Under",
+   "selection": "Fred VanVleet: Menos de 12.5 puntos",
+   "book": "BetRivers",
+   "odds": 1.78,
+   "fair_p": 0.60138,
+   "edge": 0.03958,
+   "books": 5,
+   "fair_mean": 11.4,
+   "commence": "2026-12-27T20:40:00Z",
+   "issued": "2026-12-27T19:46:19Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 7 de sus últimos 10",
+    "Promedia 9.4 puntos en los últimos 5 (temporada 12.3)"
+   ],
+   "form": {
+    "season": 12.3,
+    "l5": 9.4,
+    "z": -1.05,
+    "min_l3": 28.3,
+    "min_season": 29.5,
+    "games": 25,
+    "over10": 3,
+    "under10": 7,
+    "n10": 10
+   }
   }
  ],
  "settled_at": "2026-12-14T17:22:03Z",
- "remaining": null,
+ "remaining": "153",
  "scans": {
   "2026-12-20": {
    "early": "2026-12-20T18:22:00Z",
@@ -962,6 +1037,8 @@
    "early": "2026-12-26T16:24:51Z",
    "evening": "2026-12-27T00:47:57Z"
   },
-  "2026-12-27": {}
+  "2026-12-27": {
+   "early": "2026-12-27T19:46:19Z"
+  }
  }
 }
