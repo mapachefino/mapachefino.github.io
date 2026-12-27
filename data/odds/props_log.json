@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T19:46:19Z",
+ "generated": "2026-12-27T23:52:29Z",
  "rows": [
   {
    "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
@@ -1011,7 +1011,7 @@
   }
  ],
  "settled_at": "2026-12-14T17:22:03Z",
- "remaining": "153",
+ "remaining": null,
  "scans": {
   "2026-12-20": {
    "early": "2026-12-20T18:22:00Z",
@@ -1038,7 +1038,8 @@
    "evening": "2026-12-27T00:47:57Z"
   },
   "2026-12-27": {
-   "early": "2026-12-27T19:46:19Z"
+   "early": "2026-12-27T19:46:19Z",
+   "evening": "2026-12-27T23:52:29Z"
   }
  }
 }
