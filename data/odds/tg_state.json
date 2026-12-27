@@ -26,7 +26,9 @@
   "d60e7fc0690e4dff121a086395e24de4|player_rebounds|paytonpritchard|2.5|Under": 60,
   "dfd908bad3a3bfcae9e08bf128273b18|player_points|walkerkessler|11.5|Over": 61,
   "6d44f442ccd625d5aa74066003030039|player_points|ivicazubac|13.5|Under": 67,
-  "de67d90d643a0a3e7b6c41da95a1a0a5|player_points|sidycissoko|6.5|Under": 68
+  "de67d90d643a0a3e7b6c41da95a1a0a5|player_points|sidycissoko|6.5|Under": 68,
+  "1d08c42d1c7e9e05aa7999caa59e843d|player_points|fredvanvleet|12.5|Under": 72,
+  "1d08c42d1c7e9e05aa7999caa59e843d|player_points|marcussmart|6.5|Over": 73
  },
  "results": [
   "d046e964a12354295244efb4fedeff55|Washington Wizards",
@@ -57,6 +59,6 @@
   "de67d90d643a0a3e7b6c41da95a1a0a5|player_points|sidycissoko|6.5|Under",
   "6d44f442ccd625d5aa74066003030039|player_points|ivicazubac|13.5|Under"
  ],
- "hot_date": "2026-12-26",
+ "hot_date": "2026-12-27",
  "weekly": "2026-W52"
 }
