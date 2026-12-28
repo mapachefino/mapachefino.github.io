@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T23:52:29Z",
+ "generated": "2026-12-28T06:31:09Z",
  "rows": [
   {
    "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
@@ -953,8 +953,8 @@
    "fair_mean": 7.3,
    "commence": "2026-12-27T20:40:00Z",
    "issued": "2026-12-27T19:46:19Z",
-   "result": null,
-   "actual": null,
+   "result": "L",
+   "actual": 0.0,
    "reasons": [
     "Cumplió 6 de sus últimos 10",
     "Promedia 11.6 puntos en los últimos 5 (temporada 7.6)",
@@ -991,8 +991,8 @@
    "fair_mean": 11.4,
    "commence": "2026-12-27T20:40:00Z",
    "issued": "2026-12-27T19:46:19Z",
-   "result": null,
-   "actual": null,
+   "result": "W",
+   "actual": 8.0,
    "reasons": [
     "Cumplió 7 de sus últimos 10",
     "Promedia 9.4 puntos en los últimos 5 (temporada 12.3)"
@@ -1013,10 +1013,6 @@
  "settled_at": "2026-12-14T17:22:03Z",
  "remaining": null,
  "scans": {
-  "2026-12-20": {
-   "early": "2026-12-20T18:22:00Z",
-   "evening": "2026-12-20T22:23:30Z"
-  },
   "2026-12-21": {
    "evening": "2026-12-22T01:25:04Z"
   },
@@ -1040,6 +1036,7 @@
   "2026-12-27": {
    "early": "2026-12-27T19:46:19Z",
    "evening": "2026-12-27T23:52:29Z"
-  }
+  },
+  "2026-12-28": {}
  }
 }
