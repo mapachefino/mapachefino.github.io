@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T06:31:09Z",
+ "generated": "2026-12-29T01:53:50Z",
  "rows": [
   {
    "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
@@ -1008,14 +1008,87 @@
     "under10": 7,
     "n10": 10
    }
+  },
+  {
+   "eid": "0089ab0a60332be8537d525b8b1f2d65|player_points|cameronjohnson|12.5|Under",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Denver Nuggets",
+   "away": "Minnesota Timberwolves",
+   "market": "player_points",
+   "player": "Cameron Johnson",
+   "line": 12.5,
+   "side": "Under",
+   "selection": "Cameron Johnson: Menos de 12.5 puntos",
+   "book": "DraftKings",
+   "odds": 1.81,
+   "fair_p": 0.58453,
+   "edge": 0.03205,
+   "books": 6,
+   "fair_mean": 11.6,
+   "commence": "2026-12-29T03:40:00Z",
+   "issued": "2026-12-29T01:53:50Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 6 de sus últimos 10",
+    "Promedia 11.6 puntos en los últimos 5 (temporada 12)"
+   ],
+   "form": {
+    "season": 12.0,
+    "l5": 11.6,
+    "z": -0.18,
+    "min_l3": 26.7,
+    "min_season": 27.7,
+    "games": 27,
+    "over10": 4,
+    "under10": 6,
+    "n10": 10
+   }
+  },
+  {
+   "eid": "0089ab0a60332be8537d525b8b1f2d65|player_points|rudygobert|10.5|Over",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Denver Nuggets",
+   "away": "Minnesota Timberwolves",
+   "market": "player_points",
+   "player": "Rudy Gobert",
+   "line": 10.5,
+   "side": "Over",
+   "selection": "Rudy Gobert: Más de 10.5 puntos",
+   "book": "BetMGM",
+   "odds": 1.8,
+   "fair_p": 0.5741,
+   "edge": 0.01855,
+   "books": 6,
+   "fair_mean": 11.3,
+   "commence": "2026-12-29T03:40:00Z",
+   "issued": "2026-12-29T01:53:50Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 6 de sus últimos 10",
+    "Promedia 15.2 puntos en los últimos 5 (temporada 9.7)",
+    "Viene jugando más minutos (36.3 vs 31)",
+    "Jugador caliente 🔥"
+   ],
+   "form": {
+    "season": 9.7,
+    "l5": 15.2,
+    "z": 2.52,
+    "min_l3": 36.3,
+    "min_season": 31.0,
+    "games": 31,
+    "over10": 6,
+    "under10": 4,
+    "n10": 10
+   }
   }
  ],
  "settled_at": "2026-12-14T17:22:03Z",
- "remaining": null,
+ "remaining": "133",
  "scans": {
-  "2026-12-21": {
-   "evening": "2026-12-22T01:25:04Z"
-  },
   "2026-12-22": {
    "evening": "2026-12-22T21:57:27Z"
   },
@@ -1037,6 +1110,8 @@
    "early": "2026-12-27T19:46:19Z",
    "evening": "2026-12-27T23:52:29Z"
   },
-  "2026-12-28": {}
+  "2026-12-28": {
+   "evening": "2026-12-29T01:53:50Z"
+  }
  }
 }
