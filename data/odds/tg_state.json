@@ -28,7 +28,9 @@
   "6d44f442ccd625d5aa74066003030039|player_points|ivicazubac|13.5|Under": 67,
   "de67d90d643a0a3e7b6c41da95a1a0a5|player_points|sidycissoko|6.5|Under": 68,
   "1d08c42d1c7e9e05aa7999caa59e843d|player_points|fredvanvleet|12.5|Under": 72,
-  "1d08c42d1c7e9e05aa7999caa59e843d|player_points|marcussmart|6.5|Over": 73
+  "1d08c42d1c7e9e05aa7999caa59e843d|player_points|marcussmart|6.5|Over": 73,
+  "0089ab0a60332be8537d525b8b1f2d65|player_points|cameronjohnson|12.5|Under": 78,
+  "0089ab0a60332be8537d525b8b1f2d65|player_points|rudygobert|10.5|Over": 79
  },
  "results": [
   "d046e964a12354295244efb4fedeff55|Washington Wizards",
@@ -61,6 +63,6 @@
   "1d08c42d1c7e9e05aa7999caa59e843d|player_points|fredvanvleet|12.5|Under",
   "1d08c42d1c7e9e05aa7999caa59e843d|player_points|marcussmart|6.5|Over"
  ],
- "hot_date": "2026-12-27",
+ "hot_date": "2026-12-28",
  "weekly": "2026-W53"
 }
