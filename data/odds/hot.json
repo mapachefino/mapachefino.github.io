@@ -1,19 +1,19 @@
 {
- "date": "2026-12-30",
- "generated": "2026-12-31T02:41:46Z",
+ "date": "2026-12-31",
+ "generated": "2026-12-31T18:45:20Z",
  "hot": [
   {
-   "player": "Naz Reid",
-   "home": "Charlotte Hornets",
-   "away": "San Antonio Spurs",
-   "commence": "2026-12-31T18:10:00Z",
-   "line": 17.5,
-   "season": 17.8,
-   "l5": 23.8,
-   "z": 1.97,
-   "min_l3": 33.7,
-   "min_season": 33.2,
-   "games": 31
+   "player": "Rudy Gobert",
+   "home": "Minnesota Timberwolves",
+   "away": "Denver Nuggets",
+   "commence": "2026-12-31T21:10:00Z",
+   "line": 12.5,
+   "season": 9.9,
+   "l5": 16.0,
+   "z": 2.74,
+   "min_l3": 35.0,
+   "min_season": 31.2,
+   "games": 32
   },
   {
    "player": "Onyeka Okongwu",
@@ -29,19 +29,6 @@
    "games": 32
   },
   {
-   "player": "Dennis Schroder",
-   "home": "Charlotte Hornets",
-   "away": "San Antonio Spurs",
-   "commence": "2026-12-31T18:10:00Z",
-   "line": 11.5,
-   "season": 9.7,
-   "l5": 15.0,
-   "z": 1.76,
-   "min_l3": 31.7,
-   "min_season": 25.2,
-   "games": 21
-  },
-  {
    "player": "Aaron Nesmith",
    "home": "Indiana Pacers",
    "away": "Orlando Magic",
@@ -53,6 +40,19 @@
    "min_l3": 31.7,
    "min_season": 29.2,
    "games": 29
+  },
+  {
+   "player": "Aaron Gordon",
+   "home": "Cleveland Cavaliers",
+   "away": "Los Angeles Clippers",
+   "commence": "2026-12-31T20:10:00Z",
+   "line": 13.5,
+   "season": 10.9,
+   "l5": 15.2,
+   "z": 1.72,
+   "min_l3": 27.0,
+   "min_season": 28.0,
+   "games": 28
   },
   {
    "player": "Kel'el Ware",
@@ -81,6 +81,19 @@
    "min_l3": 30.0,
    "min_season": 32.2,
    "games": 29
+  },
+  {
+   "player": "Ayo Dosunmu",
+   "home": "Minnesota Timberwolves",
+   "away": "Denver Nuggets",
+   "commence": "2026-12-31T21:10:00Z",
+   "line": 18.5,
+   "season": 17.6,
+   "l5": 12.6,
+   "z": -1.52,
+   "min_l3": 34.0,
+   "min_season": 33.2,
+   "games": 34
   }
  ]
 }
