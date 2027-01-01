@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T08:18:33Z",
+ "generated": "2027-01-01T17:24:29Z",
  "rows": [
   {
    "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
@@ -1232,10 +1232,86 @@
     "under10": 8,
     "n10": 10
    }
+  },
+  {
+   "eid": "6aaf2faa33b42f9639075b084d480ddb|player_points|bilalcoulibaly|8.5|Under",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Washington Wizards",
+   "away": "San Antonio Spurs",
+   "market": "player_points",
+   "player": "Bilal Coulibaly",
+   "line": 8.5,
+   "side": "Under",
+   "selection": "Bilal Coulibaly: Menos de 8.5 puntos",
+   "book": "DraftKings",
+   "odds": 1.76,
+   "fair_p": 0.60804,
+   "edge": 0.03986,
+   "books": 6,
+   "fair_mean": 7.5,
+   "commence": "2027-01-01T22:10:00Z",
+   "issued": "2027-01-01T17:24:29Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 8 de sus últimos 10",
+    "Promedia 6.8 puntos en los últimos 5 (temporada 6.4)"
+   ],
+   "form": {
+    "season": 6.4,
+    "l5": 6.8,
+    "z": 0.21,
+    "min_l3": 23.0,
+    "min_season": 23.6,
+    "games": 33,
+    "over10": 2,
+    "under10": 8,
+    "n10": 10
+   }
+  },
+  {
+   "eid": "6aaf2faa33b42f9639075b084d480ddb|player_points|willriley|9.5|Over",
+   "key": "basketball_nba",
+   "league": "NBA",
+   "home": "Washington Wizards",
+   "away": "San Antonio Spurs",
+   "market": "player_points",
+   "player": "Will Riley",
+   "line": 9.5,
+   "side": "Over",
+   "selection": "Will Riley: Más de 9.5 puntos",
+   "book": "BetRivers",
+   "odds": 1.82,
+   "fair_p": 0.56914,
+   "edge": 0.01969,
+   "books": 6,
+   "fair_mean": 10.2,
+   "commence": "2027-01-01T22:10:00Z",
+   "issued": "2027-01-01T17:24:29Z",
+   "result": null,
+   "actual": null,
+   "reasons": [
+    "Cumplió 4 de sus últimos 10",
+    "Promedia 10.6 puntos en los últimos 5 (temporada 5.4)",
+    "Viene jugando más minutos (30 vs 14.5)",
+    "Jugador caliente 🔥"
+   ],
+   "form": {
+    "season": 5.4,
+    "l5": 10.6,
+    "z": 2.13,
+    "min_l3": 30.0,
+    "min_season": 14.5,
+    "games": 30,
+    "over10": 4,
+    "under10": 6,
+    "n10": 10
+   }
   }
  ],
  "settled_at": "2026-12-14T17:22:03Z",
- "remaining": null,
+ "remaining": "493",
  "scans": {
   "2026-12-25": {
    "early": "2026-12-25T17:45:33Z",
@@ -1262,6 +1338,8 @@
    "early": "2026-12-31T18:45:20Z",
    "evening": "2027-01-01T00:34:54Z"
   },
-  "2027-01-01": {}
+  "2027-01-01": {
+   "early": "2027-01-01T17:24:29Z"
+  }
  }
 }
