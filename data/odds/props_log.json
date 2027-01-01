@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T00:34:54Z",
+ "generated": "2027-01-01T08:18:33Z",
  "rows": [
   {
    "eid": "d046e964a12354295244efb4fedeff55|player_points|bilalcoulibaly|7.5|Under",
@@ -1261,6 +1261,7 @@
   "2026-12-31": {
    "early": "2026-12-31T18:45:20Z",
    "evening": "2027-01-01T00:34:54Z"
-  }
+  },
+  "2027-01-01": {}
  }
 }
